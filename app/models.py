@@ -2,18 +2,18 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
-class EntityType(str, Enum):
+class EntityType(StrEnum):
     COMPANY = "Company"
     PRODUCT = "Product"
     SERVICE = "Service"
@@ -26,7 +26,7 @@ class EntityType(str, Enum):
     DOCUMENT = "Document"
 
 
-class RelationshipType(str, Enum):
+class RelationshipType(StrEnum):
     OWNS = "OWNS"
     DEPENDS_ON = "DEPENDS_ON"
     USES = "USES"
@@ -39,7 +39,7 @@ class RelationshipType(str, Enum):
     MENTIONED_IN = "MENTIONED_IN"
 
 
-class RouteType(str, Enum):
+class RouteType(StrEnum):
     VECTOR = "VECTOR"
     GRAPH = "GRAPH"
     HYBRID = "HYBRID"

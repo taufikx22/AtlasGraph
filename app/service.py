@@ -38,7 +38,13 @@ from app.retrieval.embeddings import Embedder, TfidfEmbedder, build_embedder
 from app.retrieval.graph import GraphRetriever
 from app.retrieval.hybrid import HybridRetriever
 from app.retrieval.router import QueryRouter
-from app.retrieval.vector import LocalVectorStore, PgVectorStore, VectorRetriever, VectorStore, build_vector_records
+from app.retrieval.vector import (
+    LocalVectorStore,
+    PgVectorStore,
+    VectorRetriever,
+    VectorStore,
+    build_vector_records,
+)
 
 
 @dataclass

@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app.config.settings import get_settings
-from app.evaluation.benchmark import run_full_benchmark
+from app.config.settings import get_settings  # noqa: E402
+from app.evaluation.benchmark import run_full_benchmark  # noqa: E402
 
 
 def main() -> None:

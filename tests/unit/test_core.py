@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from app.config.settings import get_settings
+from app.evaluation.dataset import load_er_pairs
 from app.generation.citations import validate_citations
 from app.graph.resolution import EntityResolver, evaluate_entity_resolution, normalize_name
 from app.graph.schema import load_ontology
@@ -13,7 +12,6 @@ from app.ingestion.pipeline import run_ingestion
 from app.ingestion.provenance import ProvenanceRegistry
 from app.models import Chunk, Document, RetrievedChunk, RouteType
 from app.retrieval.router import QueryRouter
-from app.evaluation.dataset import load_er_pairs
 
 
 def test_deterministic_chunk_ids() -> None:

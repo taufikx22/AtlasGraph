@@ -5,11 +5,15 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from typing import Any
 
 from pydantic import BaseModel, Field
 
-from app.graph.resolution import CANONICAL_ENTITY_CATALOG, EntityResolver, make_canonical_id, normalize_name
+from app.graph.resolution import (
+    CANONICAL_ENTITY_CATALOG,
+    EntityResolver,
+    make_canonical_id,
+    normalize_name,
+)
 from app.graph.schema import OntologySchema
 from app.llm.providers import LLMProvider
 from app.models import Chunk, Document, Entity, EntityType, Relationship, RelationshipType
