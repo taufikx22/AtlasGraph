@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AtlasGraph — Hybrid Knowledge Graph + Vector RAG Workbench</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/ui-tokens.css" />
+<style>
+  /* Component-level extensions on top of /static/ui-tokens.css */
+  .tabular { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--font-mono); }
+
+  /* Header extras */
+  .ag-topbar { position: sticky; top: 0; z-index: 40; }
+  .ag-brand-logo { width: 28px; height: 28px; display: block; flex-shrink: 0; }
+  .ag-topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ag-corpus-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 10px; border-radius: var(--radius-pill);
+    background: var(--status-verified-bg); border: 1px solid var(--status-verified-border);
+    color: var(--status-verified); font-size: 12px; font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .ag-corpus-dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+  .ag-corpus-dot.off { background: #94A3B8; }
+  .ag-nav-link {
+    font-size: 12.5px; font-weight: 500; color: var(--text-secondary); text-decoration: none;
+    padding: 5px 9px; border-radius: var(--radius-sm); border: 1px solid transparent;
+    transition: background 0.12s, color 0.12s;
+  }
+  .ag-nav-link:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-subtle); }
+
+  /* Sidebar controls */
+  .ag-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .ag-field:last-child { margin-bottom: 0; }
+  .ag-field-label { font-size: 11.5px; font-weight: 500; color: var(--text-secondary); }
+  .ag-select {
+    width: 100%; height: 32px; padding: 0 8px;
+    border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+    background: var(--bg-surface); color: var(--text-primary);
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
+    outline: none; cursor: pointer;
+  }
+  .ag-select:focus { border-color: var(--border-active); box-shadow: 0 0 0 2px rgba(99,102,241,0.14); }
+  .ag-select.sm { height: 26px; width: auto; font-size: 11.5px; padding: 0 6px; }
+  .ag-mode-check { opacity: 0; font-size: 12px; font-weight: 700; }
+  .ag-mode-btn.is-active .ag-mode-check { opacity: 1; }
+  .ag-preset-list { display: flex; flex-direction: column; gap: 4px; }
+  .ag-preset-btn {
+    width: 100%; display: flex; align-items: center; gap: 8px; text-align: left;
+    padding: 6px 8px; border-radius: var(--radius-sm);
+    border: 1px solid transparent; background: transparent; cursor: pointer;
+    color: var(--text-primary); font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .ag-preset-btn:hover { background: var(--bg-subtle); border-color: var(--border-subtle); }
+  .ag-preset-btn.is-active { background: var(--brand-indigo-soft); border-color: #C7D2FE; }
+  .ag-ptag {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.03em; padding: 2px 5px; border-radius: 4px;
+    min-width: 52px; text-align: center; flex-shrink: 0;
+  }
+  .ptag-3hop, .ptag-path { background: var(--entity-product-bg); color: var(--entity-product); }
+  .ptag-policy { background: var(--entity-component-bg); color: var(--entity-component); }
+  .ptag-compare { background: var(--entity-service-bg); color: var(--entity-service); }
+  .ptag-acl { background: var(--entity-policy-bg); color: var(--entity-policy); }
+  .ptag-refuse { background: var(--entity-vuln-bg); color: var(--entity-vuln); }
+  .ag-sidebar-divider { height: 1px; background: var(--border-subtle); margin: 0 -2px; }
+  .ag-sidebar-foot {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-subtle);
+    font-size: 11px; color: var(--text-muted); line-height: 1.45;
+  }
+
+  /* View toggles */
+  .ag-view { display: none; flex-direction: column; gap: 14px; flex: 1; min-height: 0; }
+  .ag-view.is-active { display: flex; }
+
+  /* Search bar */
+  .ag-query-bar:focus-within { border-color: var(--border-active); box-shadow: 0 0 0 3px rgba(99,102,241,0.10); }
+  .ag-search-icon { color: var(--text-muted); margin-left: 4px; flex-shrink: 0; }
+  .ag-run-btn:disabled { opacity: 0.65; cursor: wait; }
+
+  /* Pills & Badges */
+  .ag-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-pill);
+    background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-subtle);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .ag-pill.green { background: var(--status-verified-bg); color: var(--status-verified); border-color: var(--status-verified-border); }
+  .ag-pill.indigo { background: var(--entity-product-bg); color: var(--entity-product); border-color: #C7D2FE; }
+  .ag-pill.blue { background: var(--entity-service-bg); color: var(--entity-service); border-color: #BFDBFE; }
+  .ag-pill.teal { background: var(--entity-component-bg); color: var(--entity-component); border-color: #99F6E4; }
+  .ag-pill.red { background: var(--entity-vuln-bg); color: var(--entity-vuln); border-color: #FECACA; }
+  .ag-pill.amber { background: var(--entity-policy-bg); color: var(--entity-policy); border-color: #FDE68A; }
+  .ag-icon-btn {
+    border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary);
+    border-radius: var(--radius-sm); padding: 3px 8px; font-size: 11px; font-weight: 500;
+    cursor: pointer; font-family: var(--font-sans);
+  }
+  .ag-icon-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+  /* Answer & Citations */
+  .ag-answer { font-size: 13px; line-height: 1.58; color: var(--text-primary); max-height: 290px; overflow-y: auto; padding-right: 4px; }
+  .ag-answer p { margin: 0 0 8px; }
+  .ag-answer h4 { margin: 8px 0 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  .ag-answer ul { margin: 4px 0 8px; padding-left: 16px; }
+  .ag-answer li { margin-bottom: 5px; }
+  .ag-answer-meta {
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle);
+    font-size: 11px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .ag-citation { border: 1px solid #C7D2FE; margin: 0 2px; line-height: 1.4; }
+  .ag-empty { color: var(--text-muted); font-size: 12.5px; padding: 18px 8px; text-align: center; line-height: 1.5; }
+
+  /* Evidence cards */
+  .ag-ev-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+  .ag-ev-card {
+    border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+    padding: 9px 10px; background: #FCFDFE; transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+  }
+  .ag-ev-card.is-highlighted {
+    border-color: var(--border-active); background: var(--brand-indigo-soft);
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.16);
+  }
+  .ag-ev-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .ag-ev-id { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-primary); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ag-ev-score { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--status-verified); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .ag-ev-sec { font-size: 10.5px; color: var(--text-muted); margin-bottom: 4px; display: flex; gap: 6px; align-items: center; }
+  .ag-ev-excerpt {
+    font-size: 12px; color: var(--text-secondary); line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .ag-card-title { white-space: nowrap; font-size: 10.5px; letter-spacing: 0.055em; }
+  .ag-card-header { padding: 10px 13px; }
+  .ag-card-body { padding: 12px 13px; }
+  .ag-cypher-box { white-space: pre-wrap; word-break: break-word; font-size: 10.2px; line-height: 1.5; overflow-x: hidden; }
+  /* Graph Path Explorer Hero */
+  .ag-graph-canvas { flex: 1; min-height: 540px; position: relative; overflow: hidden; display: block; }
+  .ag-graph-toolbar {
+    position: absolute; top: 12px; right: 12px; z-index: 10;
+    display: inline-flex; align-items: center; gap: 2px;
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm); padding: 3px; box-shadow: var(--shadow-xs);
+  }
+  .ag-tb-btn {
+    border: 0; background: transparent; color: var(--text-secondary);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    padding: 4px 7px; border-radius: 4px; cursor: pointer;
+  }
+  .ag-tb-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+  .ag-tb-sep { width: 1px; height: 16px; background: var(--border-subtle); margin: 0 2px; }
+  .ag-graph-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+  .ag-graph-svg:active { cursor: grabbing; }
+  .ag-graph-legend {
+    padding: 8px 14px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface);
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 11px; color: var(--text-secondary);
+  }
+  .ag-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .ag-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .ag-tooltip {
+    position: absolute; display: none; pointer-events: none; z-index: 20;
+    background: var(--text-primary); color: #fff; border-radius: 7px; padding: 7px 10px;
+    font-size: 11px; line-height: 1.45; max-width: 280px;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.18);
+  }
+
+  /* Right Inspector Sub-cards */
+  .ag-trace-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .ag-sub-card {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); padding: 12px 13px;
+  }
+  .ag-sub-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    margin-bottom: 9px;
+  }
+  .ag-sub-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-secondary);
+  }
+  .ag-router-grid { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .ag-conf-num { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .ag-sub-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
+  .ag-param-list { margin-top: 7px; display: flex; flex-direction: column; gap: 3px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
+  .ag-param-row { display: flex; justify-content: space-between; gap: 8px; }
+  .ag-param-k { color: var(--text-muted); }
+  .ag-wf { display: flex; flex-direction: column; gap: 7px; }
+  .ag-wf-row { display: grid; grid-template-columns: 108px 1fr 54px; gap: 8px; align-items: center; font-size: 11.5px; }
+  .ag-wf-label { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ag-wf-track { height: 7px; background: var(--bg-subtle); border-radius: 99px; overflow: hidden; }
+  .ag-wf-fill { height: 100%; border-radius: 99px; min-width: 2px; }
+  .ag-wf-ms { font-family: var(--font-mono); font-size: 10.5px; text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .ag-audit-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 12px;
+  }
+  .ag-audit-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ag-audit-k { color: var(--text-secondary); }
+  .ag-raw summary { cursor: pointer; font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 6px; }
+  .ag-raw pre {
+    margin: 7px 0 0; max-height: 180px; overflow: auto;
+    background: var(--bg-code); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+    padding: 8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary);
+  }
+
+  /* Compare Tab */
+  .ag-cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 960px) { .ag-cmp-grid { grid-template-columns: 1fr; } }
+  .ag-delta-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  /* Benchmark Tab */
+  .ag-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 1024px) { .ag-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ag-kpi {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 14px 16px; box-shadow: var(--shadow-xs);
+  }
+  .ag-kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+  .ag-kpi-val { font-family: var(--font-mono); font-size: 24px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+  .ag-kpi-sub { font-size: 11.5px; color: var(--status-verified); margin-top: 2px; font-weight: 500; }
+  .ag-bench-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  @media (max-width: 1100px) { .ag-bench-grid { grid-template-columns: 1fr; } }
+  table.ag-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.ag-table th, table.ag-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+  table.ag-table th { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: #FCFDFE; }
+  table.ag-table td.num, table.ag-table th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  table.ag-table td.win { color: var(--status-verified); font-weight: 700; }
+  table.ag-table tr:last-child td { border-bottom: 0; }
+  .ag-ex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 1024px) { .ag-ex-grid { grid-template-columns: 1fr; } }
+  .ag-ex-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px; background: #FCFDFE; }
+  .ag-ex-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .ag-ex-body { font-size: 12px; color: var(--text-secondary); line-height: 1.48; }
+</style>
+</head>
+<body>
+
+<!-- A. Top Header (56px) -->
+<header class="ag-topbar">
+  <div class="ag-brand">
+    <svg class="ag-brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AtlasGraph logo">
+      <path d="M22.5 33.5 H41.5 L44.5 39.5 H19.5 Z" fill="#2563EB"/>
+      <path d="M32 14 L14 50" stroke="#1E1B4B" stroke-width="6.2" stroke-linecap="round"/>
+      <path d="M32 14 L50 50" stroke="#1E1B4B" stroke-width="6.2" stroke-linecap="round"/>
+      <circle cx="32" cy="14" r="9.2" fill="#1E1B4B"/>
+      <circle cx="32" cy="14" r="4.0" fill="#10B981"/>
+      <circle cx="14" cy="50" r="8.2" fill="#2563EB"/>
+      <circle cx="50" cy="50" r="8.2" fill="#2563EB"/>
+    </svg>
+    <div>
+      <div class="ag-brand-title">AtlasGraph</div>
+      <div class="ag-brand-subtitle">Hybrid Knowledge Graph + Vector RAG Workbench</div>
+    </div>
+  </div>
+  <div class="ag-topbar-right">
+    <span class="ag-corpus-pill" id="corpusPill"><span class="ag-corpus-dot off"></span> Loading corpus&hellip;</span>
+    <a class="ag-nav-link" href="/docs" target="_blank" rel="noopener">OpenAPI</a>
+    <a class="ag-nav-link" href="/metrics" target="_blank" rel="noopener">Metrics</a>
+  </div>
+</header>
+
+<!-- B. Navigation Tab Strip (44px) -->
+<nav class="ag-tabs" role="tablist">
+  <button class="ag-tab is-active" data-tab="explorer" onclick="switchTab('explorer')">Query Explorer</button>
+  <button class="ag-tab" data-tab="compare" onclick="switchTab('compare')">Side-by-Side Compare</button>
+  <button class="ag-tab" data-tab="benchmarks" onclick="switchTab('benchmarks')">Benchmark Results</button>
+</nav>
+
+<!-- C. Full-Bleed Shell: Fixed Left Control Rail + Fluid Main Stage -->
+<div class="ag-shell">
+  <aside class="ag-sidebar">
+    <section>
+      <h3 class="ag-sidebar-section-title">Retrieval Mode</h3>
+      <div id="modeList" style="display:flex;flex-direction:column;gap:3px;">
+        <button class="ag-mode-btn is-active" data-mode="auto"><span>Auto Router</span><span class="ag-mode-check">&#10003;</span></button>
+        <button class="ag-mode-btn" data-mode="vector"><span>Vector Only</span><span class="ag-mode-check">&#10003;</span></button>
+        <button class="ag-mode-btn" data-mode="graph"><span>Graph Only</span><span class="ag-mode-check">&#10003;</span></button>
+        <button class="ag-mode-btn" data-mode="hybrid"><span>Hybrid RRF</span><span class="ag-mode-check">&#10003;</span></button>
+        <button class="ag-mode-btn" data-mode="hybrid_rerank"><span>Hybrid + Rerank</span><span class="ag-mode-check">&#10003;</span></button>
+      </div>
+    </section>
+
+    <div class="ag-sidebar-divider"></div>
+
+    <section>
+      <h3 class="ag-sidebar-section-title">Execution Controls</h3>
+      <div class="ag-field">
+        <label class="ag-field-label" for="roleSelect">Role ACL</label>
+        <select id="roleSelect" class="ag-select">
+          <option value="engineer,analyst">engineer</option>
+          <option value="engineer,security_admin">security_admin</option>
+        </select>
+      </div>
+      <div class="ag-field">
+        <label class="ag-field-label" for="topKSelect">Top-K</label>
+        <select id="topKSelect" class="ag-select">
+          <option value="6">6 chunks</option>
+          <option value="8" selected>8 chunks</option>
+          <option value="12">12 chunks</option>
+        </select>
+      </div>
+      <div class="ag-field">
+        <label class="ag-field-label" for="llmSelect">LLM Provider</label>
+        <select id="llmSelect" class="ag-select">
+          <option value="deterministic">Deterministic (Offline)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="ag-sidebar-divider"></div>
+
+    <section>
+      <h3 class="ag-sidebar-section-title">Query Presets</h3>
+      <div class="ag-preset-list" id="presetList">
+        <button class="ag-preset-btn is-active" data-preset="cve" onclick="selectPreset(this)">
+          <span class="ag-ptag ptag-3hop">3-HOP</span><span>CVE Transit</span>
+        </button>
+        <button class="ag-preset-btn" data-preset="path" onclick="selectPreset(this)">
+          <span class="ag-ptag ptag-path">PATH</span><span>Entity Paths</span>
+        </button>
+        <button class="ag-preset-btn" data-preset="policy" onclick="selectPreset(this)">
+          <span class="ag-ptag ptag-policy">POLICY</span><span>Retry Policy</span>
+        </button>
+        <button class="ag-preset-btn" data-preset="compare" onclick="selectPreset(this)">
+          <span class="ag-ptag ptag-compare">COMPARE</span><span>Deps Compare</span>
+        </button>
+        <button class="ag-preset-btn" data-preset="acl" onclick="selectPreset(this)">
+          <span class="ag-ptag ptag-acl">ACL</span><span>Access Control</span>
+        </button>
+        <button class="ag-preset-btn" data-preset="refuse" onclick="selectPreset(this)">
+          <span class="ag-ptag ptag-refuse">REFUSE</span><span>Out of Scope</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="ag-sidebar-foot">
+      Meridian Cloud synthetic corpus.<br/>
+      Groq · NVIDIA NIM · Munito (EU)<br/>
+      Parameterized Cypher only.
+    </div>
+  </aside>
+
+  <main class="ag-main">
+    <!-- D. Single-Row Command Search Bar -->
+    <div class="ag-query-bar">
+      <svg class="ag-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="qInput" class="ag-query-input" type="text"
+        value="Which products are transitively exposed to CVE-2026-1042 through TokenBroker and CoreAuth Service?"
+        placeholder="Ask a multi-hop, dependency, compliance, comparison, or policy question..." />
+      <button id="runBtn" class="ag-run-btn" onclick="executeActiveTab()">Run Query</button>
+    </div>
+
+    <!-- VIEW 1: QUERY EXPLORER (3-Column Bento) -->
+    <section id="view-explorer" class="ag-view is-active">
+      <div class="ag-bento">
+        <!-- Left Column: Grounded Answer + Source Evidence Chunks -->
+        <div class="ag-col-stack">
+          <article class="ag-card">
+            <div class="ag-card-header">
+              <h2 class="ag-card-title">Grounded Answer</h2>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span id="answerStatusPill" class="ag-pill">Ready</span>
+                <button class="ag-icon-btn" onclick="copyAnswer()" id="copyAnsBtn">Copy</button>
+              </div>
+            </div>
+            <div class="ag-card-body">
+              <div id="answerBody" class="ag-empty">Loading initial 3-hop demonstration query&hellip;</div>
+              <div id="answerMeta" class="ag-answer-meta" style="display:none;"></div>
+            </div>
+          </article>
+
+          <article class="ag-card" style="flex:1;">
+            <div class="ag-card-header">
+              <h2 class="ag-card-title">Source Evidence</h2>
+              <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+                <span id="evCountPill" class="ag-pill">0</span>
+                <select id="evSort" class="ag-select sm" onchange="renderEvidenceList()">
+                  <option value="score">Score</option>
+                  <option value="source">Source</option>
+                  <option value="doc">Doc ID</option>
+                </select>
+              </div>
+            </div>
+            <div class="ag-card-body">
+              <div id="evList" class="ag-ev-list">
+                <div class="ag-empty">Retrieved chunks with shared <span class="mono">chunk_id</span> provenance will appear here.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Center Hero Column: Graph Path Explorer -->
+        <article class="ag-card" style="min-height:580px;">
+          <div class="ag-card-header">
+            <h2 class="ag-card-title">Graph Path Explorer</h2>
+            <span id="graphCountPill" class="ag-pill indigo">0 nodes · 0 edges</span>
+          </div>
+          <div class="ag-graph-canvas" id="graphCanvasWrap">
+            <div class="ag-graph-toolbar">
+              <button class="ag-tb-btn" title="Zoom out" onclick="zoomGraph(-0.15)">&minus;</button>
+              <span class="ag-tb-btn" id="zoomLabel" style="cursor:default;">100%</span>
+              <button class="ag-tb-btn" title="Zoom in" onclick="zoomGraph(0.15)">+</button>
+              <span class="ag-tb-sep"></span>
+              <button class="ag-tb-btn" onclick="fitGraph()">Fit</button>
+              <button class="ag-tb-btn" onclick="resetGraph()">Reset</button>
+            </div>
+            <svg id="graphSvg" class="ag-graph-svg" viewBox="0 0 820 520"></svg>
+            <div id="graphTooltip" class="ag-tooltip"></div>
+          </div>
+          <div class="ag-graph-legend" id="graphLegend"></div>
+        </article>
+
+        <!-- Right Inspector Column: Retrieval Trace -->
+        <div class="ag-trace-col">
+          <div class="ag-sub-card">
+            <div class="ag-sub-head">
+              <span class="ag-sub-title">Router Decision</span>
+              <span id="routeBadge" class="ag-pill">&mdash;</span>
+            </div>
+            <div class="ag-router-grid">
+              <span style="font-size:12px;color:var(--text-secondary);">Confidence</span>
+              <span id="routeConf" class="ag-conf-num">&mdash;</span>
+            </div>
+            <div id="routeReason" class="ag-sub-note">Deterministic query classifier with low-confidence fallback to Hybrid.</div>
+          </div>
+
+          <div class="ag-sub-card">
+            <div class="ag-sub-head">
+              <span class="ag-sub-title">Parameterized Cypher</span>
+              <span id="tplBadge" class="ag-pill blue">None</span>
+            </div>
+            <pre id="cypherBox" class="ag-cypher-box">// Select or run a graph/hybrid query to inspect the approved template.</pre>
+            <div id="paramList" class="ag-param-list"></div>
+          </div>
+
+          <div class="ag-sub-card">
+            <div class="ag-sub-head">
+              <span class="ag-sub-title">Latency Waterfall</span>
+              <span id="totalMsBadge" class="ag-pill mono">0.00 ms</span>
+            </div>
+            <div id="waterfall" class="ag-wf"></div>
+          </div>
+
+          <div class="ag-sub-card">
+            <div class="ag-sub-head">
+              <span class="ag-sub-title">Security &amp; Audit</span>
+              <span id="traceIdChip" class="ag-pill mono" style="font-size:10px;">&mdash;</span>
+            </div>
+            <div class="ag-audit-row">
+              <span class="ag-audit-k">ACL Pre-Filter</span>
+              <span id="aclBadge" class="ag-pill green">Passed</span>
+            </div>
+            <div class="ag-audit-row">
+              <span class="ag-audit-k">Citation Validator</span>
+              <span id="citeBadge" class="ag-pill">&mdash;</span>
+            </div>
+            <div class="ag-audit-row">
+              <span class="ag-audit-k">LLM Model</span>
+              <span id="llmUsed" class="mono" style="font-size:10.5px;color:var(--text-primary);">&mdash;</span>
+            </div>
+            <div class="ag-audit-row">
+              <span class="ag-audit-k">Tokens / Est. Cost</span>
+              <span id="tokCost" class="mono tabular" style="font-size:10.5px;color:var(--text-primary);">&mdash;</span>
+            </div>
+            <details class="ag-raw">
+              <summary>Inspect raw trace JSON</summary>
+              <pre id="rawTrace">{}</pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SIDE-BY-SIDE COMPARE -->
+    <section id="view-compare" class="ag-view">
+      <div class="ag-cmp-grid">
+        <article class="ag-card">
+          <div class="ag-card-header">
+            <h2 class="ag-card-title">Hybrid GraphRAG (Auto)</h2>
+            <span id="cmp-auto-badge" class="ag-pill green">&mdash;</span>
+          </div>
+          <div class="ag-card-body" id="cmp-auto-body">
+            <div class="ag-empty">Click <strong>Run Query</strong> to compare Hybrid GraphRAG against Vector-Only baseline on the same question.</div>
+          </div>
+        </article>
+        <article class="ag-card">
+          <div class="ag-card-header">
+            <h2 class="ag-card-title">Vector-Only Baseline</h2>
+            <span id="cmp-vec-badge" class="ag-pill amber">&mdash;</span>
+          </div>
+          <div class="ag-card-body" id="cmp-vec-body">
+            <div class="ag-empty">Click <strong>Run Query</strong> to observe where vector-only retrieval misses multi-hop bridges.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BENCHMARK RESULTS -->
+    <section id="view-benchmarks" class="ag-view">
+      <div class="ag-kpi-grid" id="benchKpis"></div>
+      <div class="ag-bench-grid">
+        <article class="ag-card">
+          <div class="ag-card-header">
+            <h2 class="ag-card-title">Recall@8 &amp; Evidence Coverage by Query Class</h2>
+            <span class="ag-pill indigo">Measured</span>
+          </div>
+          <div class="ag-card-body" id="benchByClass" style="overflow-x:auto;"></div>
+        </article>
+        <article class="ag-card">
+          <div class="ag-card-header">
+            <h2 class="ag-card-title">Overall Mode Summary</h2>
+            <span class="ag-pill green">60 Questions</span>
+          </div>
+          <div class="ag-card-body" id="benchOverall" style="overflow-x:auto;"></div>
+        </article>
+      </div>
+      <article class="ag-card">
+        <div class="ag-card-header">
+          <h2 class="ag-card-title">Entity Resolution &amp; Deliberate Failure Exercises</h2>
+          <span class="ag-pill amber">Verification Audit</span>
+        </div>
+        <div class="ag-card-body" id="benchExercises"></div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script>
+const PRESETS = {
+  cve: {
+    q: "Which products are transitively exposed to CVE-2026-1042 through TokenBroker and CoreAuth Service?",
+    role: "engineer,analyst",
+  },
+  path: {
+    q: "How is Meridian Payments EU connected to CVE-2026-1187?",
+    role: "engineer,analyst",
+  },
+  policy: {
+    q: "What is the retry and exponential backoff policy when calling CoreAuth Service?",
+    role: "engineer,analyst",
+  },
+  compare: {
+    q: "Compare jwt-verify-lib and jwt-sign-lib including their vulnerability exposure to CVE-2026-1042.",
+    role: "engineer,analyst",
+  },
+  acl: {
+    q: "What is the BREAKGLASS-ROTATE-ALL protocol in the Zero-Day Response Playbook?",
+    role: "engineer,analyst",
+  },
+  refuse: {
+    q: "What was Meridian Cloud Corp's Q4 2025 net revenue and EBITDA margin?",
+    role: "engineer,analyst",
+  },
+};
+
+const ENTITY_STYLE = {
+  Company:       { fg: "#B45309", bg: "#FEF3C7" },
+  Product:       { fg: "#4F46E5", bg: "#EEF2FF" },
+  Service:       { fg: "#2563EB", bg: "#EFF6FF" },
+  Component:     { fg: "#0D9488", bg: "#F0FDFA" },
+  Vulnerability: { fg: "#DC2626", bg: "#FEF2F2" },
+  Incident:      { fg: "#EA580C", bg: "#FFF7ED" },
+  Standard:      { fg: "#0E7490", bg: "#ECFEFF" },
+  Technology:    { fg: "#475569", bg: "#F1F5F9" },
+  Version:       { fg: "#64748B", bg: "#F1F5F9" },
+};
+
+let activeTab = "explorer";
+let activeMode = "auto";
+let lastEvidence = [];
+let lastAnswerRaw = "";
+let lastGraphPaths = [];
+let templateCatalog = {};
+let benchLoaded = false;
+
+// Pan/zoom state for Graph Path Explorer
+let gZoom = 1, gPanX = 0, gPanY = 0, gDragging = false, gDragStart = null;
+let gEdgeRefs = new Map(); // chunk_id -> [SVGPathElement]
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function shortChunk(docId, chunkId) {
+  const m = String(chunkId || "").match(/sec_(\d+)_chunk_(\d+)/);
+  if (m) return `${docId}·s${m[1]}:c${Number(m[2])}`;
+  return `${docId}`;
+}
+
+function switchTab(name) {
+  activeTab = name;
+  document.querySelectorAll(".ag-tab").forEach(b => b.classList.toggle("is-active", b.dataset.tab === name));
+  document.querySelectorAll(".ag-view").forEach(v => v.classList.toggle("is-active", v.id === "view-" + name));
+  if (name === "benchmarks" && !benchLoaded) loadBenchmarks();
+  if (name === "compare") runCompare();
+}
+
+document.querySelectorAll("#modeList .ag-mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#modeList .ag-mode-btn").forEach(b => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
+    activeMode = btn.dataset.mode;
+    if (activeTab === "explorer") runQuery();
+  });
+});
+
+document.getElementById("roleSelect").addEventListener("change", () => {
+  if (activeTab === "explorer") runQuery();
+  else if (activeTab === "compare") runCompare();
+});
+
+document.getElementById("qInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") executeActiveTab();
+});
+
+function selectPreset(btn) {
+  document.querySelectorAll(".ag-preset-btn").forEach(b => b.classList.remove("is-active"));
+  btn.classList.add("is-active");
+  const p = PRESETS[btn.dataset.preset];
+  if (!p) return;
+  document.getElementById("qInput").value = p.q;
+  if (btn.dataset.preset !== "acl") {
+    document.getElementById("roleSelect").value = p.role;
+  }
+  executeActiveTab();
+}
+
+function executeActiveTab() {
+  if (activeTab === "compare") runCompare();
+  else if (activeTab === "explorer") runQuery();
+  else { switchTab("explorer"); runQuery(); }
+}
+
+function copyAnswer() {
+  if (!lastAnswerRaw) return;
+  navigator.clipboard?.writeText(lastAnswerRaw);
+  const b = document.getElementById("copyAnsBtn");
+  b.textContent = "Copied";
+  setTimeout(() => b.textContent = "Copy", 1200);
+}
+
+function formatAnswer(text) {
+  const lines = String(text || "").split("\n");
+  let html = "", inList = false;
+  const cite = str => esc(str).replace(/\[([A-Za-z0-9_-]+):([A-Za-z0-9_-]+)\]/g, (_, d, c) =>
+    `<button class="ag-citation" onclick="highlightProvenance('${esc(c)}')" onmouseenter="hoverProvenance('${esc(c)}', true)" onmouseleave="hoverProvenance('${esc(c)}', false)" title="Jump to ${esc(d)}:${esc(c)}">${esc(shortChunk(d, c))}</button>`
+  );
+  for (const raw of lines) {
+    const ln = raw.trim();
+    if (!ln) continue;
+    if (ln.startsWith("- ") || ln.startsWith("* ")) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += `<li>${cite(ln.slice(2))}</li>`;
+    } else {
+      if (inList) { html += "</ul>"; inList = false; }
+      if (ln.startsWith("## ")) html += `<h4>${esc(ln.slice(3))}</h4>`;
+      else if (ln.endsWith(":") && ln.length < 72) html += `<h4>${esc(ln.slice(0, -1))}</h4>`;
+      else html += `<p>${cite(ln.replace(/\*\*(.+?)\*\*/g, "$1"))}</p>`;
+    }
+  }
+  if (inList) html += "</ul>";
+  return html;
+}
+
+function highlightProvenance(chunkId) {
+  const card = document.getElementById("ev-" + chunkId);
+  document.querySelectorAll(".ag-ev-card.is-highlighted").forEach(el => el.classList.remove("is-highlighted"));
+  if (card) {
+    card.classList.add("is-highlighted");
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setTimeout(() => card.classList.remove("is-highlighted"), 2600);
+  }
+  hoverProvenance(chunkId, true);
+  setTimeout(() => hoverProvenance(chunkId, false), 2200);
+}
+
+function hoverProvenance(chunkId, active) {
+  const refs = gEdgeRefs.get(chunkId) || [];
+  refs.forEach(({ path, label }) => {
+    path.setAttribute("stroke", active ? "#4F46E5" : "#94A3B8");
+    path.setAttribute("stroke-width", active ? "2.8" : "1.5");
+    if (label) label.setAttribute("fill", active ? "#4F46E5" : "#475569");
+  });
+}
+
+function renderEvidenceList() {
+  const sortKey = document.getElementById("evSort").value;
+  const items = [...lastEvidence];
+  if (sortKey === "score") items.sort((a, b) => Number(b.score) - Number(a.score));
+  else if (sortKey === "source") items.sort((a, b) => a.source.localeCompare(b.source) || b.score - a.score);
+  else if (sortKey === "doc") items.sort((a, b) => a.document_id.localeCompare(b.document_id));
+
+  document.getElementById("evCountPill").textContent = `${items.length} chunks`;
+  const box = document.getElementById("evList");
+  if (!items.length) {
+    box.innerHTML = `<div class="ag-empty">No authorized evidence chunks retrieved for this role/query.</div>`;
+    return;
+  }
+  box.innerHTML = items.map(c => {
+    const srcCls = c.source === "hybrid" ? "indigo" : (c.source === "graph" ? "blue" : "teal");
+    return `<article class="ag-ev-card" id="ev-${esc(c.chunk_id)}">
+      <div class="ag-ev-top">
+        <span class="ag-ev-id" title="${esc(c.document_id)}:${esc(c.chunk_id)}">${esc(c.document_id)} · ${esc(c.chunk_id)}</span>
+        <span class="ag-ev-score">${Number(c.score).toFixed(3)}</span>
+      </div>
+      <div class="ag-ev-sec">
+        <span class="ag-pill ${srcCls}" style="padding:1px 6px;font-size:10px;">${esc(c.source)}</span>
+        <span>${esc(c.section_path)}</span>
+      </div>
+      <div class="ag-ev-excerpt">${esc(c.text)}</div>
+    </article>`;
+  }).join("");
+}
+
+/* Tiered Node-Card Graph Path Explorer */
+function updateGraphTransform() {
+  const vp = document.getElementById("graphViewport");
+  if (vp) vp.setAttribute("transform", `translate(${gPanX},${gPanY}) scale(${gZoom})`);
+  document.getElementById("zoomLabel").textContent = `${Math.round(gZoom * 100)}%`;
+}
+function zoomGraph(delta) {
+  gZoom = Math.max(0.45, Math.min(2.2, gZoom + delta));
+  updateGraphTransform();
+}
+function resetGraph() { gZoom = 1; gPanX = 0; gPanY = 0; updateGraphTransform(); }
+function fitGraph() {
+  gZoom = 0.96; gPanX = 12; gPanY = 10;
+  updateGraphTransform();
+}
+
+function renderGraph(paths) {
+  lastGraphPaths = paths || [];
+  gEdgeRefs = new Map();
+  const svg = document.getElementById("graphSvg");
+  const tip = document.getElementById("graphTooltip");
+  const legend = document.getElementById("graphLegend");
+  svg.innerHTML = "";
+  legend.innerHTML = "";
+
+  const nodesMap = new Map();
+  const edges = [];
+  const seenEdge = new Set();
+  for (const p of lastGraphPaths) {
+    for (const n of p.nodes) if (!nodesMap.has(n.id)) nodesMap.set(n.id, n);
+    for (const e of p.edges) {
+      const k = `${e.source_id}|${e.relationship_type}|${e.target_id}`;
+      if (!seenEdge.has(k)) { seenEdge.add(k); edges.push(e); }
+    }
+  }
+  const nodes = Array.from(nodesMap.values()).slice(0, 12);
+  const keep = new Set(nodes.map(n => n.id));
+  const shownEdges = edges.filter(e => keep.has(e.source_id) && keep.has(e.target_id)).slice(0, 18);
+  document.getElementById("graphCountPill").textContent = `${nodes.length} nodes · ${shownEdges.length} edges`;
+
+  const ns = "http://www.w3.org/2000/svg";
+  if (!nodes.length) {
+    svg.setAttribute("viewBox", "0 0 820 520");
+    svg.innerHTML = `<text x="410" y="250" fill="#64748B" text-anchor="middle" font-size="13" font-family="Inter, sans-serif">No graph traversal required for this query route.</text><text x="410" y="272" fill="#94A3B8" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif">Try "CVE Transit", "Entity Paths", or "Deps Compare" to inspect multi-hop paths.</text>`;
+    return;
+  }
+
+  // Compact 4-column semantic layout so node cards render LARGE & crisp in the center hero
+  const rankOf = t => ({
+    Company: 0, Product: 0,
+    Service: 1,
+    Component: 2, Technology: 2,
+    Vulnerability: 3, Incident: 3, Standard: 3, Version: 3,
+  }[t] ?? 1);
+
+  const buckets = new Map();
+  for (const n of nodes) {
+    const col = rankOf(n.type);
+    if (!buckets.has(col)) buckets.set(col, []);
+    buckets.get(col).push(n);
+  }
+  const cols = Array.from(buckets.keys()).sort((a, b) => a - b);
+  const NW = 148, NH = 56, colGap = 54, rowGap = 22, padX = 28, padRight = 84, padTop = 58, padBottom = 36;
+  const maxRows = Math.max(...cols.map(c => buckets.get(c).length));
+  const totalW = padX + padRight + cols.length * NW + Math.max(0, cols.length - 1) * colGap;
+  const totalH = Math.max(520, padTop + padBottom + maxRows * NH + Math.max(0, maxRows - 1) * rowGap);
+  svg.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+  const pos = new Map();
+  cols.forEach((colKey, ci) => {
+    const list = buckets.get(colKey);
+    const x = padX + ci * (NW + colGap);
+    const colH = list.length * NH + Math.max(0, list.length - 1) * rowGap;
+    const startY = padTop + (totalH - padTop - padBottom - colH) / 2;
+    list.forEach((n, ri) => {
+      const y = startY + ri * (NH + rowGap);
+      pos.set(n.id, { x, y, cx: x + NW / 2, cy: y + NH / 2 });
+    });
+  });
+
+  // Defs for crisp arrowheads + subtle card shadow
+  const defs = document.createElementNS(ns, "defs");
+  defs.innerHTML = `
+    <marker id="ag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+    <filter id="ag-node-shadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>`;
+  svg.appendChild(defs);
+
+  const vp = document.createElementNS(ns, "g");
+  vp.setAttribute("id", "graphViewport");
+  svg.appendChild(vp);
+
+  const edgeLayer = document.createElementNS(ns, "g");
+  const labelLayer = document.createElementNS(ns, "g");
+  const nodeLayer = document.createElementNS(ns, "g");
+  vp.appendChild(edgeLayer);
+  vp.appendChild(labelLayer);
+  vp.appendChild(nodeLayer);
+
+  // Curved directional edges + monospace pill labels in separate layers
+  shownEdges.forEach((e, idx) => {
+    const a = pos.get(e.source_id), b = pos.get(e.target_id);
+    if (!a || !b) return;
+    let x1, y1, x2, y2, mx, my, d;
+    if (Math.abs(a.x - b.x) < 10) {
+      x1 = a.x + NW; y1 = a.cy;
+      x2 = b.x + NW + 2; y2 = b.cy;
+      const bow = 42 + (idx % 2) * 14;
+      d = `M ${x1} ${y1} C ${x1 + bow} ${y1}, ${x2 + bow} ${y2}, ${x2} ${y2}`;
+      mx = x1 + bow * 0.72; my = (y1 + y2) / 2;
+    } else if (a.x < b.x) {
+      x1 = a.x + NW; y1 = a.cy;
+      x2 = b.x - 4; y2 = b.cy;
+      const dx = (x2 - x1) * 0.45;
+      d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      const tBias = 0.48 + ((idx % 3) - 1) * 0.12;
+      mx = x1 + (x2 - x1) * tBias;
+      my = y1 + (y2 - y1) * tBias;
+    } else {
+      x1 = a.x; y1 = a.cy;
+      x2 = b.x + NW + 4; y2 = b.cy;
+      const dx = (x1 - x2) * 0.45;
+      d = `M ${x1} ${y1} C ${x1 - dx} ${y1}, ${x2 + dx} ${y2}, ${x2} ${y2}`;
+      mx = (x1 + x2) / 2; my = (y1 + y2) / 2;
+    }
+
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", d);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#94A3B8");
+    path.setAttribute("stroke-width", "1.5");
+    path.setAttribute("marker-end", "url(#ag-arrow)");
+    path.style.cursor = "pointer";
+    edgeLayer.appendChild(path);
+
+    const lblText = e.relationship_type;
+    const lw = Math.max(52, lblText.length * 5.2 + 10);
+    const pillRect = document.createElementNS(ns, "rect");
+    pillRect.setAttribute("x", mx - lw / 2); pillRect.setAttribute("y", my - 8);
+    pillRect.setAttribute("width", lw); pillRect.setAttribute("height", 15);
+    pillRect.setAttribute("rx", 4);
+    pillRect.setAttribute("fill", "#FFFFFF");
+    pillRect.setAttribute("stroke", "#E2E8F0");
+    pillRect.setAttribute("stroke-width", "1");
+    labelLayer.appendChild(pillRect);
+
+    const lbl = document.createElementNS(ns, "text");
+    lbl.setAttribute("x", mx); lbl.setAttribute("y", my + 2.5);
+    lbl.setAttribute("text-anchor", "middle");
+    lbl.setAttribute("font-size", "7.8");
+    lbl.setAttribute("font-weight", "600");
+    lbl.setAttribute("font-family", "JetBrains Mono, monospace");
+    lbl.setAttribute("fill", "#475569");
+    lbl.textContent = lblText;
+    labelLayer.appendChild(lbl);
+
+    if (!gEdgeRefs.has(e.source_chunk_id)) gEdgeRefs.set(e.source_chunk_id, []);
+    gEdgeRefs.get(e.source_chunk_id).push({ path, label: lbl });
+
+    const onEnter = () => {
+      path.setAttribute("stroke", "#4F46E5");
+      path.setAttribute("stroke-width", "2.6");
+      lbl.setAttribute("fill", "#4F46E5");
+      pillRect.setAttribute("stroke", "#6366F1");
+      tip.style.display = "block";
+      tip.innerHTML = `<strong>${esc(e.source_name)} &rarr; ${esc(e.target_name)}</strong><br/>${esc(e.relationship_type)} · hop ${e.hop} · conf ${Number(e.confidence).toFixed(2)}<br/><span style="opacity:.82;font-family:var(--font-mono)">${esc(e.document_id)}:${esc(e.source_chunk_id)}</span>`;
+    };
+    const onMove = ev => {
+      const r = svg.getBoundingClientRect();
+      tip.style.left = Math.min(r.width - 270, Math.max(8, ev.clientX - r.left + 12)) + "px";
+      tip.style.top = Math.max(8, ev.clientY - r.top - 10) + "px";
+    };
+    const onLeave = () => {
+      path.setAttribute("stroke", "#94A3B8");
+      path.setAttribute("stroke-width", "1.5");
+      lbl.setAttribute("fill", "#475569");
+      pillRect.setAttribute("stroke", "#E2E8F0");
+      tip.style.display = "none";
+    };
+    [path, pillRect, lbl].forEach(el => {
+      el.addEventListener("mouseenter", onEnter);
+      el.addEventListener("mousemove", onMove);
+      el.addEventListener("mouseleave", onLeave);
+      el.addEventListener("click", () => highlightProvenance(e.source_chunk_id));
+    });
+  });
+
+  // Crisp white rounded node cards on top layer
+  const usedTypes = new Set();
+  for (const n of nodes) {
+    usedTypes.add(n.type);
+    const p = pos.get(n.id);
+    const st = ENTITY_STYLE[n.type] || { fg: "#475569", bg: "#F1F5F9" };
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("transform", `translate(${p.x},${p.y})`);
+    g.setAttribute("filter", "url(#ag-node-shadow)");
+    g.style.cursor = "pointer";
+
+    const rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("width", NW); rect.setAttribute("height", NH);
+    rect.setAttribute("rx", 8);
+    rect.setAttribute("fill", "#FFFFFF");
+    rect.setAttribute("stroke", "#CBD5E1");
+    rect.setAttribute("stroke-width", "1.1");
+    g.appendChild(rect);
+
+    const stripe = document.createElementNS(ns, "rect");
+    stripe.setAttribute("width", 4); stripe.setAttribute("height", NH);
+    stripe.setAttribute("rx", 2);
+    stripe.setAttribute("fill", st.fg);
+    g.appendChild(stripe);
+
+    const title = document.createElementNS(ns, "text");
+    title.setAttribute("x", 11); title.setAttribute("y", 19);
+    title.setAttribute("font-size", "11.5");
+    title.setAttribute("font-weight", "700");
+    title.setAttribute("font-family", "Inter, sans-serif");
+    title.setAttribute("fill", "#0F172A");
+    title.textContent = n.name.length > 18 ? n.name.slice(0, 17) + "…" : n.name;
+    g.appendChild(title);
+
+    const tw = Math.max(42, n.type.length * 5.6 + 12);
+    const badgeBg = document.createElementNS(ns, "rect");
+    badgeBg.setAttribute("x", 11); badgeBg.setAttribute("y", 25);
+    badgeBg.setAttribute("width", tw); badgeBg.setAttribute("height", 14);
+    badgeBg.setAttribute("rx", 4);
+    badgeBg.setAttribute("fill", st.bg);
+    g.appendChild(badgeBg);
+
+    const badgeTxt = document.createElementNS(ns, "text");
+    badgeTxt.setAttribute("x", 11 + tw / 2); badgeTxt.setAttribute("y", 34.5);
+    badgeTxt.setAttribute("text-anchor", "middle");
+    badgeTxt.setAttribute("font-size", "8.5");
+    badgeTxt.setAttribute("font-weight", "600");
+    badgeTxt.setAttribute("font-family", "Inter, sans-serif");
+    badgeTxt.setAttribute("fill", st.fg);
+    badgeTxt.textContent = n.type;
+    g.appendChild(badgeTxt);
+
+    const idTxt = document.createElementNS(ns, "text");
+    idTxt.setAttribute("x", 11); idTxt.setAttribute("y", 50);
+    idTxt.setAttribute("font-size", "8.2");
+    idTxt.setAttribute("font-family", "JetBrains Mono, monospace");
+    idTxt.setAttribute("fill", "#64748B");
+    idTxt.textContent = n.id.length > 25 ? n.id.slice(0, 24) + "…" : n.id;
+    g.appendChild(idTxt);
+
+    g.addEventListener("mouseenter", () => {
+      rect.setAttribute("stroke", st.fg);
+      rect.setAttribute("stroke-width", "1.8");
+      tip.style.display = "block";
+      tip.innerHTML = `<strong>${esc(n.name)}</strong><br/>Type: ${esc(n.type)}<br/><span style="opacity:.82;font-family:var(--font-mono)">${esc(n.id)}</span>`;
+    });
+    g.addEventListener("mousemove", ev => {
+      const r = svg.getBoundingClientRect();
+      tip.style.left = Math.min(r.width - 230, Math.max(8, ev.clientX - r.left + 12)) + "px";
+      tip.style.top = Math.max(8, ev.clientY - r.top - 10) + "px";
+    });
+    g.addEventListener("mouseleave", () => {
+      rect.setAttribute("stroke", "#CBD5E1");
+      rect.setAttribute("stroke-width", "1.1");
+      tip.style.display = "none";
+    });
+
+    nodeLayer.appendChild(g);
+  }
+
+  legend.innerHTML = Array.from(usedTypes).map(t => {
+    const st = ENTITY_STYLE[t] || { fg: "#475569" };
+    return `<span class="ag-legend-item"><span class="ag-legend-dot" style="background:${st.fg}"></span>${esc(t)}</span>`;
+  }).join("");
+
+  gZoom = 1; gPanX = 0; gPanY = 0;
+  updateGraphTransform();
+}
+
+// Pan support on SVG canvas
+const gSvgEl = document.getElementById("graphSvg");
+gSvgEl.addEventListener("mousedown", e => {
+  gDragging = true;
+  gDragStart = { x: e.clientX - gPanX, y: e.clientY - gPanY };
+});
+window.addEventListener("mousemove", e => {
+  if (!gDragging || !gDragStart) return;
+  gPanX = e.clientX - gDragStart.x;
+  gPanY = e.clientY - gDragStart.y;
+  updateGraphTransform();
+});
+window.addEventListener("mouseup", () => { gDragging = false; });
+
+function renderWaterfall(t) {
+  const stages = [
+    ["Router Decision", Number(t.router_latency_ms || 0), "#64748B"],
+    ["Graph Traversal", Number(t.graph_latency_ms || 0), "#4F46E5"],
+    ["Vector Sub-query", Number(t.vector_latency_ms || 0), "#0D9488"],
+    ["RRF / Rerank", Number(t.reranker_latency_ms || 0), "#D97706"],
+    ["Synthesis", Number(t.generation_latency_ms || 0), "#2563EB"],
+  ];
+  const maxVal = Math.max(0.25, ...stages.map(s => s[1]));
+  document.getElementById("totalMsBadge").textContent = `${Number(t.total_latency_ms || 0).toFixed(2)} ms`;
+  document.getElementById("waterfall").innerHTML = stages.map(([lbl, ms, col]) => {
+    const pct = ms > 0 ? Math.max(4, Math.min(100, (ms / maxVal) * 100)) : 0;
+    return `<div class="ag-wf-row">
+      <span class="ag-wf-label">${lbl}</span>
+      <div class="ag-wf-track"><div class="ag-wf-fill" style="width:${pct}%;background:${col}"></div></div>
+      <span class="ag-wf-ms">${ms.toFixed(2)}ms</span>
+    </div>`;
+  }).join("");
+}
+
+function renderCypherPanel(t) {
+  const tplName = t.graph_query_template;
+  document.getElementById("tplBadge").textContent = tplName || "None";
+  if (!tplName || !templateCatalog[tplName]) {
+    document.getElementById("cypherBox").textContent = "// No Cypher template executed for this route.";
+    document.getElementById("paramList").innerHTML = "";
+    return;
+  }
+  document.getElementById("cypherBox").textContent = String(templateCatalog[tplName].cypher || "").trim();
+  const ents = t.graph_entities || [];
+  const rows = [
+    ["$entity_id", ents[0] || "—"],
+    ["$target_entity_id", ents[1] || null],
+    ["$max_hops", "3"],
+    ["$limit", "60"],
+  ].filter(r => r[1] !== null);
+  document.getElementById("paramList").innerHTML = rows.map(([k, v]) =>
+    `<div class="ag-param-row"><span class="ag-param-k">${esc(k)}</span><span>${esc(v)}</span></div>`
+  ).join("");
+}
+
+function routePillClass(route) {
+  if (route === "GRAPH") return "ag-pill indigo";
+  if (route === "VECTOR") return "ag-pill teal";
+  if (route === "HYBRID") return "ag-pill blue";
+  if (route === "REFUSE") return "ag-pill red";
+  return "ag-pill";
+}
+
+async function runQuery() {
+  const btn = document.getElementById("runBtn");
+  const question = document.getElementById("qInput").value.trim();
+  if (!question) return;
+  const roles = document.getElementById("roleSelect").value.split(",");
+  const top_k = Number(document.getElementById("topKSelect").value);
+  const llm_provider = document.getElementById("llmSelect").value;
+
+  btn.disabled = true; btn.textContent = "Running…";
+  try {
+    const r = await fetch("/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode: activeMode, top_k, llm_provider, debug: true, roles }),
+    });
+    const d = await r.json();
+    const t = d.trace || {};
+    const cv = t.citation_validation || {};
+
+    lastAnswerRaw = d.answer || "";
+    lastEvidence = d.evidence || [];
+
+    const aPill = document.getElementById("answerStatusPill");
+    if (d.refused) {
+      aPill.className = "ag-pill red"; aPill.textContent = "Refused Safely";
+    } else if (cv.valid) {
+      aPill.className = "ag-pill green"; aPill.textContent = "Citations Verified";
+    } else {
+      aPill.className = "ag-pill amber"; aPill.textContent = "Filtered";
+    }
+
+    document.getElementById("answerBody").className = "ag-answer";
+    document.getElementById("answerBody").innerHTML = formatAnswer(d.answer);
+    const meta = document.getElementById("answerMeta");
+    meta.style.display = "flex";
+    meta.innerHTML = `<span><strong>${(d.citations || []).length}</strong> citations</span> · <span><strong>${t.graph_path_count ?? 0}</strong> graph paths</span> · <span><strong>${Number(t.total_latency_ms || 0).toFixed(2)} ms</strong></span>`;
+
+    renderEvidenceList();
+    renderGraph(d.graph_paths || []);
+
+    const rb = document.getElementById("routeBadge");
+    rb.className = routePillClass(d.route);
+    rb.textContent = d.route;
+    document.getElementById("routeConf").textContent = Number(d.confidence || 0).toFixed(2);
+    document.getElementById("routeReason").textContent = d.refused
+      ? "Query classified as out-of-scope or unauthorized for active role."
+      : `Mode: ${activeMode} · ${t.vector_candidates ?? 0} vector cand · ${t.graph_path_count ?? 0} graph paths.`;
+
+    renderCypherPanel(t);
+    renderWaterfall(t);
+
+    document.getElementById("traceIdChip").textContent = String(d.trace_id || "").slice(0, 10);
+    const acl = document.getElementById("aclBadge");
+    acl.className = roles.includes("security_admin") ? "ag-pill amber" : "ag-pill green";
+    acl.textContent = roles.includes("security_admin") ? "security_admin" : "Passed (engineer)";
+
+    const cb = document.getElementById("citeBadge");
+    if (d.refused) { cb.className = "ag-pill red"; cb.textContent = "Refused"; }
+    else if (cv.valid) { cb.className = "ag-pill green"; cb.textContent = `100% (${cv.valid_count}/${cv.checked_count})`; }
+    else { cb.className = "ag-pill red"; cb.textContent = `Blocked (${(cv.invalid_citations || []).length})`; }
+
+    document.getElementById("llmUsed").textContent = t.llm_model || "—";
+    document.getElementById("tokCost").textContent = `${t.input_tokens ?? 0}/${t.output_tokens ?? 0} · $${Number(t.estimated_cost_usd || 0).toFixed(6)}`;
+    document.getElementById("rawTrace").textContent = JSON.stringify(d, null, 2);
+  } catch (err) {
+    document.getElementById("answerBody").innerHTML = `<div class="ag-empty">Request failed: ${esc(err.message)}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Run Query";
+  }
+}
+
+async function runCompare() {
+  const question = document.getElementById("qInput").value.trim();
+  if (!question) return;
+  const roles = document.getElementById("roleSelect").value.split(",");
+  const top_k = Number(document.getElementById("topKSelect").value);
+  const llm_provider = document.getElementById("llmSelect").value;
+  const btn = document.getElementById("runBtn");
+  btn.disabled = true; btn.textContent = "Comparing…";
+  try {
+    const [autoRes, vecRes] = await Promise.all(["auto", "vector"].map(mode =>
+      fetch("/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, mode, top_k, llm_provider, debug: true, roles }),
+      }).then(r => r.json())
+    ));
+    const renderCol = (prefix, d, isBaseline) => {
+      const t = d.trace || {};
+      const docs = [...new Set((d.evidence || []).map(c => c.document_id))];
+      const hops = t.graph_path_count ?? 0;
+      document.getElementById(`${prefix}-badge`).textContent = `${d.route} · ${Number(t.total_latency_ms || 0).toFixed(1)}ms`;
+      document.getElementById(`${prefix}-body`).innerHTML = `
+        <div class="ag-delta-bar">
+          <span class="ag-pill ${hops > 0 ? "green" : "amber"}">${hops > 0 ? `${hops} graph path(s) found` : "No graph hops"}</span>
+          <span class="ag-pill">${docs.length} docs</span>
+          <span class="ag-pill indigo">${(d.citations || []).length} citations</span>
+          ${isBaseline ? `<span class="ag-pill amber">Flat similarity only</span>` : `<span class="ag-pill green">Shared chunk_id provenance</span>`}
+        </div>
+        <div class="ag-answer" style="max-height:none;">${formatAnswer(d.answer)}</div>
+      `;
+    };
+    renderCol("cmp-auto", autoRes, false);
+    renderCol("cmp-vec", vecRes, true);
+  } finally {
+    btn.disabled = false; btn.textContent = "Run Query";
+  }
+}
+
+async function loadBenchmarks() {
+  const res = await fetch("/meta/benchmark");
+  if (!res.ok) return;
+  const r = await res.json();
+  benchLoaded = true;
+
+  const auto = r.modes.auto.overall, hyb = r.modes.hybrid.overall, vec = r.modes.vector.overall;
+  const er = r.entity_resolution.with_er;
+  document.getElementById("benchKpis").innerHTML = [
+    ["Auto Recall@8", auto.recall_at_k.toFixed(4), `+${(auto.recall_at_k - vec.recall_at_k).toFixed(4)} vs vector`],
+    ["Hybrid Ev. Coverage", hyb.evidence_coverage.toFixed(4), `Vector: ${vec.evidence_coverage.toFixed(4)}`],
+    ["Router / Refusal", `${(auto.router_accuracy * 100).toFixed(0)}% / ${(auto.refusal_accuracy * 100).toFixed(0)}%`, `${r.dataset.total_questions} stratified questions`],
+    ["Entity Resolution F1", er.f1.toFixed(4), `${er.fp_false_merges} false merges`],
+  ].map(([l, v, s]) => `<div class="ag-kpi"><div class="ag-kpi-label">${l}</div><div class="ag-kpi-val">${v}</div><div class="ag-kpi-sub">${s}</div></div>`).join("");
+
+  const cats = ["single_hop", "vector_specific", "two_hop", "three_hop", "aggregation", "comparison", "hybrid"];
+  document.getElementById("benchByClass").innerHTML = `<table class="ag-table">
+    <thead><tr><th>Query Class</th><th class="num">Vector R@8</th><th class="num">Graph R@8</th><th class="num">Hybrid R@8</th><th class="num">Auto R@8</th><th class="num">Hybrid EvCov</th></tr></thead>
+    <tbody>${cats.map(c => {
+      const v = r.modes.vector.by_category[c]?.recall_at_k ?? 0;
+      const g = r.modes.graph.by_category[c]?.recall_at_k ?? 0;
+      const h = r.modes.hybrid.by_category[c]?.recall_at_k ?? 0;
+      const a = r.modes.auto.by_category[c]?.recall_at_k ?? 0;
+      const ev = r.modes.hybrid.by_category[c]?.evidence_coverage ?? 0;
+      const best = Math.max(v, g, h, a);
+      const cls = val => val === best ? "num win" : "num";
+      return `<tr><td><strong>${c.replace("_", " ")}</strong></td><td class="${cls(v)}">${v.toFixed(4)}</td><td class="${cls(g)}">${g.toFixed(4)}</td><td class="${cls(h)}">${h.toFixed(4)}</td><td class="${cls(a)}">${a.toFixed(4)}</td><td class="num">${ev.toFixed(4)}</td></tr>`;
+    }).join("")}</tbody></table>`;
+
+  const modes = ["vector", "graph", "hybrid", "hybrid_rerank", "auto"];
+  document.getElementById("benchOverall").innerHTML = `<table class="ag-table">
+    <thead><tr><th>Mode</th><th class="num">Recall@8</th><th class="num">MRR</th><th class="num">EvCov</th><th class="num">Refuse</th><th class="num">p50 ms</th></tr></thead>
+    <tbody>${modes.map(m => {
+      const o = r.modes[m].overall, l = r.modes[m].latency_ms;
+      return `<tr><td><strong>${m}</strong></td><td class="num">${o.recall_at_k.toFixed(4)}</td><td class="num">${o.mrr.toFixed(4)}</td><td class="num">${o.evidence_coverage.toFixed(4)}</td><td class="num">${o.refusal_accuracy.toFixed(2)}</td><td class="num">${l.p50.toFixed(2)}</td></tr>`;
+    }).join("")}</tbody></table>`;
+
+  const fx = r.failure_exercises;
+  document.getElementById("benchExercises").innerHTML = `<div class="ag-ex-grid">
+    <div class="ag-ex-card"><div class="ag-ex-title">Ex. 1 — Disable Entity Resolution</div><div class="ag-ex-body">Domain entities fragmented <strong class="mono">${fx.exercise_1_no_entity_resolution.entities_with_er} &rarr; ${fx.exercise_1_no_entity_resolution.entities_without_er}</strong> (${fx.exercise_1_no_entity_resolution.fragmentation_ratio}&times;). ER F1 dropped <span class="mono">1.0000 &rarr; 0.0000</span>.</div></div>
+    <div class="ag-ex-card"><div class="ag-ex-title">Ex. 3 — High Top-K (8 &rarr; 30)</div><div class="ag-ex-body">Vector Recall <span class="mono">${fx.exercise_3_high_top_k.k8_recall.toFixed(4)} &rarr; ${fx.exercise_3_high_top_k.k30_recall.toFixed(4)}</span>; MRR unchanged (<span class="mono">${fx.exercise_3_high_top_k.k8_mrr.toFixed(4)}</span>).</div></div>
+    <div class="ag-ex-card"><div class="ag-ex-title">Ex. 4 — Disable Graph (Multi-Hop)</div><div class="ag-ex-body">Recall@8 dropped <strong class="mono">${fx.exercise_4_graph_disabled_multihop.hybrid_recall.toFixed(4)} &rarr; ${fx.exercise_4_graph_disabled_multihop.vector_only_recall.toFixed(4)}</strong>; EvCov <strong class="mono">${fx.exercise_4_graph_disabled_multihop.hybrid_evidence.toFixed(4)} &rarr; ${fx.exercise_4_graph_disabled_multihop.vector_only_evidence.toFixed(4)}</strong>.</div></div>
+    <div class="ag-ex-card"><div class="ag-ex-title">Ex. 5 — False Edge Injection</div><div class="ag-ex-body">Injected <span class="mono">${esc(fx.exercise_5_false_edge_injection.injected_edge)}</span>. Generator repeated false fact: <strong>${fx.exercise_5_false_edge_injection.generator_repeated_false_fact}</strong>.</div></div>
+    <div class="ag-ex-card"><div class="ag-ex-title">Ex. 6 — Broken Citation Blocked</div><div class="ag-ex-body">Validator caught fake citation; action <strong class="mono">${esc(fx.exercise_6_broken_citation_blocked.action_taken)}</strong> (${fx.exercise_6_broken_citation_blocked.returned_citations_count} citations returned).</div></div>
+    <div class="ag-ex-card"><div class="ag-ex-title">ACL Pre-Filtering (doc_029)</div><div class="ag-ex-body">engineer saw doc_029: <strong>${fx.exercise_acl_enforcement.engineer_saw_doc_029}</strong> · security_admin saw doc_029: <strong>${fx.exercise_acl_enforcement.security_admin_saw_doc_029}</strong>.</div></div>
+  </div>`;
+}
+
+async function init() {
+  try {
+    const [readyResp, tplResp] = await Promise.all([fetch("/ready"), fetch("/meta/templates")]);
+    const ready = await readyResp.json();
+    if (tplResp.ok) templateCatalog = (await tplResp.json()).templates || {};
+
+    if (ready.ready) {
+      const g = ready.details.graph;
+      document.getElementById("corpusPill").innerHTML =
+        `<span class="ag-corpus-dot"></span>${ready.details.documents} docs · ${ready.details.chunks} chunks · ${g.domain_entities} entities · ${g.domain_relationships} rels`;
+
+      const sel = document.getElementById("llmSelect");
+      const provs = ready.details.llm_providers || [];
+      let html = `<option value="auto">Auto (Groq &rarr; NVIDIA &rarr; Munito)</option>`;
+      for (const p of provs) {
+        html += `<option value="${esc(p.name)}">${esc(p.label)}${p.configured ? "" : " (no key)"}</option>`;
+      }
+      sel.innerHTML = html;
+      sel.value = "deterministic";
+    }
+  } catch (e) {
+    document.getElementById("corpusPill").innerHTML = `<span class="ag-corpus-dot off"></span>Offline`;
+  }
+  // Auto-run default 3-hop query so initial view is rich and alive
+  await runQuery();
+}
+
+init();
+</script>
+</body>
+</html>

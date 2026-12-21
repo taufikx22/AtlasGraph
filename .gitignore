@@ -1,0 +1,38 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+.venv/
+venv/
+
+# Env, secrets & certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated local index artifacts (baked in Docker build / rebuilt via scripts/ingest.py)
+data/normalized/
+data/chunks/
+data/index/
+
+# Local planning spec & imported zip packs (not part of repo)
+1_Knowledge_Graph_RAG_Enterprise_Data.md
+*.zip
+
+# Logs
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

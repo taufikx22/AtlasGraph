@@ -1,0 +1,40 @@
+{"name_a": "CoreAuth Service", "type_a": "Service", "name_b": "CoreAuth", "type_b": "Service", "same_entity": true, "reason": "short alias"}
+{"name_a": "CoreAuth Service", "type_a": "Service", "name_b": "CAS", "type_b": "Service", "same_entity": true, "reason": "acronym alias"}
+{"name_a": "CoreAuth Service", "type_a": "Service", "name_b": "core-auth-svc", "type_b": "Service", "same_entity": true, "reason": "kebab service alias"}
+{"name_a": "CoreAuth Service", "type_a": "Service", "name_b": "Core Auth Service", "type_b": "Service", "same_entity": true, "reason": "whitespace variant"}
+{"name_a": "Meridian Cloud Corp", "type_a": "Company", "name_b": "Meridian Cloud", "type_b": "Company", "same_entity": true, "reason": "short legal name"}
+{"name_a": "Meridian Cloud Corp", "type_a": "Company", "name_b": "MCC", "type_b": "Company", "same_entity": true, "reason": "acronym alias"}
+{"name_a": "Stratos Security GmbH", "type_a": "Company", "name_b": "Stratos Security", "type_b": "Company", "same_entity": true, "reason": "dropped suffix"}
+{"name_a": "Stratos Security GmbH", "type_a": "Company", "name_b": "StratosSec", "type_b": "Company", "same_entity": true, "reason": "abbreviated alias"}
+{"name_a": "Helios Data Systems", "type_a": "Company", "name_b": "Helios Data", "type_b": "Company", "same_entity": true, "reason": "dropped suffix"}
+{"name_a": "Helios Data Systems", "type_a": "Company", "name_b": "HDS", "type_b": "Company", "same_entity": true, "reason": "acronym alias"}
+{"name_a": "AtlasPay", "type_a": "Product", "name_b": "Atlas Pay", "type_b": "Product", "same_entity": true, "reason": "spacing variant"}
+{"name_a": "AtlasPay", "type_a": "Product", "name_b": "AtlasPay Platform", "type_b": "Product", "same_entity": true, "reason": "suffix variant"}
+{"name_a": "SignalGrid", "type_a": "Product", "name_b": "Signal Grid", "type_b": "Product", "same_entity": true, "reason": "spacing variant"}
+{"name_a": "SignalGrid", "type_a": "Product", "name_b": "SG Telemetry", "type_b": "Product", "same_entity": true, "reason": "acronym alias"}
+{"name_a": "VaultEdge KMS", "type_a": "Product", "name_b": "VaultEdge", "type_b": "Product", "same_entity": true, "reason": "short name"}
+{"name_a": "VaultEdge KMS", "type_a": "Product", "name_b": "Vault Edge", "type_b": "Product", "same_entity": true, "reason": "spacing variant"}
+{"name_a": "jwt-verify-lib", "type_a": "Component", "name_b": "JWT Verify Library", "type_b": "Component", "same_entity": true, "reason": "expanded alias"}
+{"name_a": "jwt-verify-lib", "type_a": "Component", "name_b": "jwt-verify", "type_b": "Component", "same_entity": true, "reason": "short slug"}
+{"name_a": "tls-terminator", "type_a": "Component", "name_b": "TLS Terminator", "type_b": "Component", "same_entity": true, "reason": "case/spacing"}
+{"name_a": "tls-terminator", "type_a": "Component", "name_b": "edge-tls-proxy", "type_b": "Component", "same_entity": true, "reason": "known alias"}
+{"name_a": "PCI-DSS 4.0", "type_a": "Standard", "name_b": "PCI DSS 4.0", "type_b": "Standard", "same_entity": true, "reason": "hyphen variant"}
+{"name_a": "PCI-DSS 4.0", "type_a": "Standard", "name_b": "PCI-DSS v4.0", "type_b": "Standard", "same_entity": true, "reason": "version prefix"}
+{"name_a": "SOC 2 Type II", "type_a": "Standard", "name_b": "SOC2 Type II", "type_b": "Standard", "same_entity": true, "reason": "spacing variant"}
+{"name_a": "SOC 2 Type II", "type_a": "Standard", "name_b": "SOC 2 Type 2", "type_b": "Standard", "same_entity": true, "reason": "numeral variant"}
+{"name_a": "LedgerCore", "type_a": "Service", "name_b": "ledger-core-svc", "type_b": "Service", "same_entity": true, "reason": "kebab slug"}
+{"name_a": "TokenBroker", "type_a": "Service", "name_b": "token-broker-svc", "type_b": "Service", "same_entity": true, "reason": "kebab slug"}
+{"name_a": "StreamIngest", "type_a": "Service", "name_b": "stream-ingest-svc", "type_b": "Service", "same_entity": true, "reason": "kebab slug"}
+{"name_a": "CoreAuth Service", "type_a": "Service", "name_b": "CoreAuth v1", "type_b": "Service", "same_entity": false, "reason": "version mismatch trap"}
+{"name_a": "CoreAuth v1", "type_a": "Service", "name_b": "CoreAuth v2", "type_b": "Service", "same_entity": false, "reason": "version mismatch trap"}
+{"name_a": "Pulse API", "type_a": "Service", "name_b": "Pulse Billing", "type_b": "Service", "same_entity": false, "reason": "shared prefix distinct service"}
+{"name_a": "VaultEdge KMS", "type_a": "Product", "name_b": "VaultEdge Agent", "type_b": "Component", "same_entity": false, "reason": "different entity type"}
+{"name_a": "jwt-verify-lib", "type_a": "Component", "name_b": "jwt-sign-lib", "type_b": "Component", "same_entity": false, "reason": "similar lib name distinct code"}
+{"name_a": "Meridian Cloud Corp", "type_a": "Company", "name_b": "Meridian Payments EU", "type_b": "Company", "same_entity": false, "reason": "parent vs subsidiary"}
+{"name_a": "CVE-2026-1042", "type_a": "Vulnerability", "name_b": "CVE-2026-1187", "type_b": "Vulnerability", "same_entity": false, "reason": "distinct CVEs"}
+{"name_a": "INC-2026-019", "type_a": "Incident", "name_b": "INC-2026-034", "type_b": "Incident", "same_entity": false, "reason": "distinct incidents"}
+{"name_a": "v1.4.2", "type_a": "Version", "name_b": "v1.4.5", "type_b": "Version", "same_entity": false, "reason": "distinct patch versions"}
+{"name_a": "KeyCustody Service", "type_a": "Service", "name_b": "CoreAuth Service", "type_b": "Service", "same_entity": false, "reason": "different services"}
+{"name_a": "LedgerCore", "type_a": "Service", "name_b": "AlertEngine", "type_b": "Service", "same_entity": false, "reason": "unrelated services"}
+{"name_a": "AtlasPay", "type_a": "Product", "name_b": "SignalGrid", "type_b": "Product", "same_entity": false, "reason": "distinct products"}
+{"name_a": "PostgreSQL", "type_a": "Technology", "name_b": "Kafka", "type_b": "Technology", "same_entity": false, "reason": "distinct tech"}

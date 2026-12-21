@@ -1,0 +1,3635 @@
+{
+  "index_status": {
+    "ready": true,
+    "backend": "local",
+    "embedder": "local-tfidf",
+    "llm_model": "deterministic-grounded-v1",
+    "documents": 30,
+    "chunks": 109,
+    "vectors": 109,
+    "graph": {
+      "backend": "local",
+      "total_nodes": 93,
+      "domain_entities": 63,
+      "total_relationships": 710,
+      "domain_relationships": 268,
+      "entities_by_type": {
+        "Company": 4,
+        "Product": 3,
+        "Service": 11,
+        "Standard": 5,
+        "Version": 24,
+        "Technology": 5,
+        "Component": 5,
+        "Vulnerability": 3,
+        "Incident": 3
+      },
+      "relationships_by_type": {
+        "PART_OF": 18,
+        "OWNS": 52,
+        "DEPENDS_ON": 49,
+        "IMPLEMENTS": 54,
+        "RELEASED_AS": 33,
+        "USES": 32,
+        "COMPATIBLE_WITH": 8,
+        "AFFECTED_BY": 16,
+        "FIXED_IN": 6
+      }
+    },
+    "extraction": {
+      "chunks_processed": 109,
+      "entities_extracted": 475,
+      "relationships_extracted": 268,
+      "rejected_invalid": 0,
+      "quarantined_chunks": 0,
+      "er_quarantine_pairs": 0
+    },
+    "ingestion_timing_ms": {
+      "ingestion_ms": 32.48,
+      "graph_extraction_and_write_ms": 174.91,
+      "embedding_and_index_ms": 13.0,
+      "total_ms": 220.42
+    }
+  },
+  "dataset": {
+    "total_questions": 60,
+    "categories": {
+      "aggregation": 6,
+      "comparison": 5,
+      "hybrid": 7,
+      "single_hop": 10,
+      "three_hop": 8,
+      "two_hop": 10,
+      "unanswerable": 6,
+      "vector_specific": 8
+    },
+    "er_pairs": 40
+  },
+  "entity_resolution": {
+    "with_er": {
+      "total_pairs": 40,
+      "tp": 27,
+      "fp_false_merges": 0,
+      "fn_false_splits": 0,
+      "tn": 13,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "errors": []
+    },
+    "without_er": {
+      "total_pairs": 40,
+      "tp": 0,
+      "fp_false_merges": 0,
+      "fn_false_splits": 27,
+      "tn": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "errors": [
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "CoreAuth Service",
+            "type_a": "Service",
+            "name_b": "CoreAuth",
+            "type_b": "Service",
+            "same_entity": true,
+            "reason": "short alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "CoreAuth Service",
+            "type_a": "Service",
+            "name_b": "CAS",
+            "type_b": "Service",
+            "same_entity": true,
+            "reason": "acronym alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "CoreAuth Service",
+            "type_a": "Service",
+            "name_b": "core-auth-svc",
+            "type_b": "Service",
+            "same_entity": true,
+            "reason": "kebab service alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "CoreAuth Service",
+            "type_a": "Service",
+            "name_b": "Core Auth Service",
+            "type_b": "Service",
+            "same_entity": true,
+            "reason": "whitespace variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "Meridian Cloud Corp",
+            "type_a": "Company",
+            "name_b": "Meridian Cloud",
+            "type_b": "Company",
+            "same_entity": true,
+            "reason": "short legal name"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "Meridian Cloud Corp",
+            "type_a": "Company",
+            "name_b": "MCC",
+            "type_b": "Company",
+            "same_entity": true,
+            "reason": "acronym alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "Stratos Security GmbH",
+            "type_a": "Company",
+            "name_b": "Stratos Security",
+            "type_b": "Company",
+            "same_entity": true,
+            "reason": "dropped suffix"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "Stratos Security GmbH",
+            "type_a": "Company",
+            "name_b": "StratosSec",
+            "type_b": "Company",
+            "same_entity": true,
+            "reason": "abbreviated alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "Helios Data Systems",
+            "type_a": "Company",
+            "name_b": "Helios Data",
+            "type_b": "Company",
+            "same_entity": true,
+            "reason": "dropped suffix"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "Helios Data Systems",
+            "type_a": "Company",
+            "name_b": "HDS",
+            "type_b": "Company",
+            "same_entity": true,
+            "reason": "acronym alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "AtlasPay",
+            "type_a": "Product",
+            "name_b": "Atlas Pay",
+            "type_b": "Product",
+            "same_entity": true,
+            "reason": "spacing variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "AtlasPay",
+            "type_a": "Product",
+            "name_b": "AtlasPay Platform",
+            "type_b": "Product",
+            "same_entity": true,
+            "reason": "suffix variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "SignalGrid",
+            "type_a": "Product",
+            "name_b": "Signal Grid",
+            "type_b": "Product",
+            "same_entity": true,
+            "reason": "spacing variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "SignalGrid",
+            "type_a": "Product",
+            "name_b": "SG Telemetry",
+            "type_b": "Product",
+            "same_entity": true,
+            "reason": "acronym alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "VaultEdge KMS",
+            "type_a": "Product",
+            "name_b": "VaultEdge",
+            "type_b": "Product",
+            "same_entity": true,
+            "reason": "short name"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "VaultEdge KMS",
+            "type_a": "Product",
+            "name_b": "Vault Edge",
+            "type_b": "Product",
+            "same_entity": true,
+            "reason": "spacing variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "jwt-verify-lib",
+            "type_a": "Component",
+            "name_b": "JWT Verify Library",
+            "type_b": "Component",
+            "same_entity": true,
+            "reason": "expanded alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "jwt-verify-lib",
+            "type_a": "Component",
+            "name_b": "jwt-verify",
+            "type_b": "Component",
+            "same_entity": true,
+            "reason": "short slug"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "tls-terminator",
+            "type_a": "Component",
+            "name_b": "TLS Terminator",
+            "type_b": "Component",
+            "same_entity": true,
+            "reason": "case/spacing"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "tls-terminator",
+            "type_a": "Component",
+            "name_b": "edge-tls-proxy",
+            "type_b": "Component",
+            "same_entity": true,
+            "reason": "known alias"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "PCI-DSS 4.0",
+            "type_a": "Standard",
+            "name_b": "PCI DSS 4.0",
+            "type_b": "Standard",
+            "same_entity": true,
+            "reason": "hyphen variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "PCI-DSS 4.0",
+            "type_a": "Standard",
+            "name_b": "PCI-DSS v4.0",
+            "type_b": "Standard",
+            "same_entity": true,
+            "reason": "version prefix"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "SOC 2 Type II",
+            "type_a": "Standard",
+            "name_b": "SOC2 Type II",
+            "type_b": "Standard",
+            "same_entity": true,
+            "reason": "spacing variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "SOC 2 Type II",
+            "type_a": "Standard",
+            "name_b": "SOC 2 Type 2",
+            "type_b": "Standard",
+            "same_entity": true,
+            "reason": "numeral variant"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "LedgerCore",
+            "type_a": "Service",
+            "name_b": "ledger-core-svc",
+            "type_b": "Service",
+            "same_entity": true,
+            "reason": "kebab slug"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "TokenBroker",
+            "type_a": "Service",
+            "name_b": "token-broker-svc",
+            "type_b": "Service",
+            "same_entity": true,
+            "reason": "kebab slug"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        },
+        {
+          "kind": "false_split",
+          "pair": {
+            "name_a": "StreamIngest",
+            "type_a": "Service",
+            "name_b": "stream-ingest-svc",
+            "type_b": "Service",
+            "same_entity": true,
+            "reason": "kebab slug"
+          },
+          "score": 0.0,
+          "method": "exact_only_disabled"
+        }
+      ]
+    }
+  },
+  "modes": {
+    "vector": {
+      "mode": "vector",
+      "top_k": 8,
+      "overall": {
+        "recall_at_k": 0.7481,
+        "mrr": 0.8602,
+        "ndcg_at_k": 0.7136,
+        "evidence_coverage": 0.8981,
+        "graph_entity_recall": 0.0185,
+        "answer_term_coverage": 0.6642,
+        "citation_correctness": 1.0,
+        "non_refusal_rate": 1.0,
+        "refusal_accuracy": 0.0
+      },
+      "by_category": {
+        "single_hop": {
+          "recall_at_k": 0.95,
+          "mrr": 0.825,
+          "ndcg_at_k": 0.8289,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.0,
+          "answer_term_coverage": 0.95,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "vector_specific": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.125,
+          "answer_term_coverage": 0.6583,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "two_hop": {
+          "recall_at_k": 0.615,
+          "mrr": 0.7783,
+          "ndcg_at_k": 0.5544,
+          "evidence_coverage": 0.9083,
+          "graph_entity_recall": 0.0,
+          "answer_term_coverage": 0.4167,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "three_hop": {
+          "recall_at_k": 0.4,
+          "mrr": 0.7812,
+          "ndcg_at_k": 0.4422,
+          "evidence_coverage": 0.5625,
+          "graph_entity_recall": 0.0,
+          "answer_term_coverage": 0.4125,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "aggregation": {
+          "recall_at_k": 0.6579,
+          "mrr": 0.9167,
+          "ndcg_at_k": 0.6609,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.0,
+          "answer_term_coverage": 0.925,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "comparison": {
+          "recall_at_k": 0.91,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.9025,
+          "evidence_coverage": 0.95,
+          "graph_entity_recall": 0.0,
+          "answer_term_coverage": 0.65,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "hybrid": {
+          "recall_at_k": 0.7214,
+          "mrr": 0.8095,
+          "ndcg_at_k": 0.6697,
+          "evidence_coverage": 0.881,
+          "graph_entity_recall": 0.0,
+          "answer_term_coverage": 0.6905,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "unanswerable": {
+          "refusal_accuracy": 0.0
+        }
+      },
+      "latency_ms": {
+        "p50": 0.76,
+        "p95": 1.18,
+        "p99": 1.32,
+        "mean": 0.8315,
+        "vector_mean": 0.3012,
+        "graph_mean": 0.0
+      },
+      "total_estimated_cost_usd": 0.0,
+      "per_question": [
+        {
+          "id": "q001",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.18
+        },
+        {
+          "id": "q002",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.66
+        },
+        {
+          "id": "q003",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.58
+        },
+        {
+          "id": "q004",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.51
+        },
+        {
+          "id": "q005",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.57
+        },
+        {
+          "id": "q006",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.52
+        },
+        {
+          "id": "q007",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.71
+        },
+        {
+          "id": "q008",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.64
+        },
+        {
+          "id": "q009",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 0.25,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.65
+        },
+        {
+          "id": "q010",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.54
+        },
+        {
+          "id": "q011",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.71
+        },
+        {
+          "id": "q012",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.58
+        },
+        {
+          "id": "q013",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.66
+        },
+        {
+          "id": "q014",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.52
+        },
+        {
+          "id": "q015",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.55
+        },
+        {
+          "id": "q016",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.74
+        },
+        {
+          "id": "q017",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.53
+        },
+        {
+          "id": "q018",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.53
+        },
+        {
+          "id": "q019",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.6
+        },
+        {
+          "id": "q020",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 0.667,
+          "latency_ms": 0.56
+        },
+        {
+          "id": "q021",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.53
+        },
+        {
+          "id": "q022",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.61
+        },
+        {
+          "id": "q023",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.667,
+          "mrr": 0.2,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.56
+        },
+        {
+          "id": "q024",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.4,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 0.97
+        },
+        {
+          "id": "q025",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 0.25,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.7
+        },
+        {
+          "id": "q026",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.333,
+          "mrr": 1.0,
+          "evidence_coverage": 0.667,
+          "latency_ms": 0.73
+        },
+        {
+          "id": "q027",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.75
+        },
+        {
+          "id": "q028",
+          "category": "two_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.667,
+          "mrr": 0.333,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.76
+        },
+        {
+          "id": "q029",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 0.4,
+          "latency_ms": 0.8
+        },
+        {
+          "id": "q030",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 0.5,
+          "evidence_coverage": 0.6,
+          "latency_ms": 0.98
+        },
+        {
+          "id": "q031",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.88
+        },
+        {
+          "id": "q032",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.2,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.91
+        },
+        {
+          "id": "q033",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.4,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.01
+        },
+        {
+          "id": "q034",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.2,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.99
+        },
+        {
+          "id": "q035",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 0.25,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.88
+        },
+        {
+          "id": "q036",
+          "category": "three_hop",
+          "route": "VECTOR",
+          "recall_at_k": 0.4,
+          "mrr": 1.0,
+          "evidence_coverage": 0.5,
+          "latency_ms": 1.13
+        },
+        {
+          "id": "q037",
+          "category": "aggregation",
+          "route": "VECTOR",
+          "recall_at_k": 0.833,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.84
+        },
+        {
+          "id": "q038",
+          "category": "aggregation",
+          "route": "VECTOR",
+          "recall_at_k": 0.2,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.77
+        },
+        {
+          "id": "q039",
+          "category": "aggregation",
+          "route": "VECTOR",
+          "recall_at_k": 0.714,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.76
+        },
+        {
+          "id": "q040",
+          "category": "aggregation",
+          "route": "VECTOR",
+          "recall_at_k": 0.2,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "id": "q041",
+          "category": "aggregation",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.17
+        },
+        {
+          "id": "q042",
+          "category": "aggregation",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.07
+        },
+        {
+          "id": "q043",
+          "category": "comparison",
+          "route": "VECTOR",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.26
+        },
+        {
+          "id": "q044",
+          "category": "comparison",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.1
+        },
+        {
+          "id": "q045",
+          "category": "comparison",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.93
+        },
+        {
+          "id": "q046",
+          "category": "comparison",
+          "route": "VECTOR",
+          "recall_at_k": 0.8,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "id": "q047",
+          "category": "comparison",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.07
+        },
+        {
+          "id": "q048",
+          "category": "hybrid",
+          "route": "VECTOR",
+          "recall_at_k": 0.333,
+          "mrr": 1.0,
+          "evidence_coverage": 0.5,
+          "latency_ms": 1.09
+        },
+        {
+          "id": "q049",
+          "category": "hybrid",
+          "route": "VECTOR",
+          "recall_at_k": 0.8,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.02
+        },
+        {
+          "id": "q050",
+          "category": "hybrid",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.01
+        },
+        {
+          "id": "q051",
+          "category": "hybrid",
+          "route": "VECTOR",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.94
+        },
+        {
+          "id": "q052",
+          "category": "hybrid",
+          "route": "VECTOR",
+          "recall_at_k": 0.5,
+          "mrr": 0.333,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.08
+        },
+        {
+          "id": "q053",
+          "category": "hybrid",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.16
+        },
+        {
+          "id": "q054",
+          "category": "hybrid",
+          "route": "VECTOR",
+          "recall_at_k": 0.75,
+          "mrr": 0.333,
+          "evidence_coverage": 0.667,
+          "latency_ms": 1.08
+        },
+        {
+          "id": "q055",
+          "category": "unanswerable",
+          "route": "VECTOR",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.28
+        },
+        {
+          "id": "q056",
+          "category": "unanswerable",
+          "route": "VECTOR",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.32
+        },
+        {
+          "id": "q057",
+          "category": "unanswerable",
+          "route": "VECTOR",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.03
+        },
+        {
+          "id": "q058",
+          "category": "unanswerable",
+          "route": "VECTOR",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 0.74
+        },
+        {
+          "id": "q059",
+          "category": "unanswerable",
+          "route": "VECTOR",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 0.71
+        },
+        {
+          "id": "q060",
+          "category": "unanswerable",
+          "route": "VECTOR",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 0.73
+        }
+      ]
+    },
+    "graph": {
+      "mode": "graph",
+      "top_k": 8,
+      "overall": {
+        "recall_at_k": 0.7904,
+        "mrr": 0.8765,
+        "ndcg_at_k": 0.7522,
+        "evidence_coverage": 0.733,
+        "graph_entity_recall": 0.9074,
+        "answer_term_coverage": 0.6361,
+        "citation_correctness": 1.0,
+        "non_refusal_rate": 0.963,
+        "refusal_accuracy": 0.6667
+      },
+      "by_category": {
+        "single_hop": {
+          "recall_at_k": 1.0,
+          "mrr": 0.8333,
+          "ndcg_at_k": 0.8794,
+          "evidence_coverage": 0.8,
+          "graph_entity_recall": 0.8,
+          "answer_term_coverage": 0.8,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "vector_specific": {
+          "recall_at_k": 0.75,
+          "mrr": 0.75,
+          "ndcg_at_k": 0.75,
+          "evidence_coverage": 0.0,
+          "graph_entity_recall": 0.875,
+          "answer_term_coverage": 0.0,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 0.75
+        },
+        "two_hop": {
+          "recall_at_k": 0.7267,
+          "mrr": 0.95,
+          "ndcg_at_k": 0.7165,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.9333,
+          "answer_term_coverage": 0.8667,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "three_hop": {
+          "recall_at_k": 0.5417,
+          "mrr": 0.8125,
+          "ndcg_at_k": 0.5578,
+          "evidence_coverage": 0.9062,
+          "graph_entity_recall": 0.8333,
+          "answer_term_coverage": 0.5125,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "aggregation": {
+          "recall_at_k": 0.9056,
+          "mrr": 0.9167,
+          "ndcg_at_k": 0.8354,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 1.0,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "comparison": {
+          "recall_at_k": 0.82,
+          "mrr": 0.9,
+          "ndcg_at_k": 0.7647,
+          "evidence_coverage": 0.9,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.75,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "hybrid": {
+          "recall_at_k": 0.7929,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.766,
+          "evidence_coverage": 0.5476,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.5476,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "unanswerable": {
+          "refusal_accuracy": 0.6667
+        }
+      },
+      "latency_ms": {
+        "p50": 1.25,
+        "p95": 2.46,
+        "p99": 3.02,
+        "mean": 1.3553,
+        "vector_mean": 0.0,
+        "graph_mean": 0.7268
+      },
+      "total_estimated_cost_usd": 0.0,
+      "per_question": [
+        {
+          "id": "q001",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 1.27
+        },
+        {
+          "id": "q002",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.58
+        },
+        {
+          "id": "q003",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.74
+        },
+        {
+          "id": "q004",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.46
+        },
+        {
+          "id": "q005",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.333,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.64
+        },
+        {
+          "id": "q006",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.4
+        },
+        {
+          "id": "q007",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.86
+        },
+        {
+          "id": "q008",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.6
+        },
+        {
+          "id": "q009",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.66
+        },
+        {
+          "id": "q010",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.49
+        },
+        {
+          "id": "q011",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.9
+        },
+        {
+          "id": "q012",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.78
+        },
+        {
+          "id": "q013",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.96
+        },
+        {
+          "id": "q014",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.83
+        },
+        {
+          "id": "q015",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 0.0,
+          "mrr": 0.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.38
+        },
+        {
+          "id": "q016",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 0.0,
+          "mrr": 0.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.47
+        },
+        {
+          "id": "q017",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.84
+        },
+        {
+          "id": "q018",
+          "category": "vector_specific",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.0,
+          "latency_ms": 0.83
+        },
+        {
+          "id": "q019",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.52
+        },
+        {
+          "id": "q020",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.02
+        },
+        {
+          "id": "q021",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.29
+        },
+        {
+          "id": "q022",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.333,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.78
+        },
+        {
+          "id": "q023",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.96
+        },
+        {
+          "id": "q024",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.6
+        },
+        {
+          "id": "q025",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.86
+        },
+        {
+          "id": "q026",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.26
+        },
+        {
+          "id": "q027",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.28
+        },
+        {
+          "id": "q028",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.46
+        },
+        {
+          "id": "q029",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.42
+        },
+        {
+          "id": "q030",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.02
+        },
+        {
+          "id": "q031",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.51
+        },
+        {
+          "id": "q032",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.74
+        },
+        {
+          "id": "q033",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.4,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 2.08
+        },
+        {
+          "id": "q034",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.6,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.6
+        },
+        {
+          "id": "q035",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.91
+        },
+        {
+          "id": "q036",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.4,
+          "mrr": 0.5,
+          "evidence_coverage": 0.5,
+          "latency_ms": 2.04
+        },
+        {
+          "id": "q037",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 0.833,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.21
+        },
+        {
+          "id": "q038",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 0.8,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.11
+        },
+        {
+          "id": "q039",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.81
+        },
+        {
+          "id": "q040",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 0.8,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.89
+        },
+        {
+          "id": "q041",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.2
+        },
+        {
+          "id": "q042",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.44
+        },
+        {
+          "id": "q043",
+          "category": "comparison",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.65
+        },
+        {
+          "id": "q044",
+          "category": "comparison",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.87
+        },
+        {
+          "id": "q045",
+          "category": "comparison",
+          "route": "GRAPH",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.38
+        },
+        {
+          "id": "q046",
+          "category": "comparison",
+          "route": "GRAPH",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.74
+        },
+        {
+          "id": "q047",
+          "category": "comparison",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.64
+        },
+        {
+          "id": "q048",
+          "category": "hybrid",
+          "route": "GRAPH",
+          "recall_at_k": 0.333,
+          "mrr": 1.0,
+          "evidence_coverage": 0.5,
+          "latency_ms": 1.69
+        },
+        {
+          "id": "q049",
+          "category": "hybrid",
+          "route": "GRAPH",
+          "recall_at_k": 0.8,
+          "mrr": 1.0,
+          "evidence_coverage": 0.667,
+          "latency_ms": 1.96
+        },
+        {
+          "id": "q050",
+          "category": "hybrid",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.5,
+          "latency_ms": 1.25
+        },
+        {
+          "id": "q051",
+          "category": "hybrid",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.5,
+          "latency_ms": 1.44
+        },
+        {
+          "id": "q052",
+          "category": "hybrid",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.333,
+          "latency_ms": 2.0
+        },
+        {
+          "id": "q053",
+          "category": "hybrid",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 0.667,
+          "latency_ms": 1.88
+        },
+        {
+          "id": "q054",
+          "category": "hybrid",
+          "route": "GRAPH",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 0.667,
+          "latency_ms": 1.89
+        },
+        {
+          "id": "q055",
+          "category": "unanswerable",
+          "route": "GRAPH",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 2.24
+        },
+        {
+          "id": "q056",
+          "category": "unanswerable",
+          "route": "GRAPH",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.81
+        },
+        {
+          "id": "q057",
+          "category": "unanswerable",
+          "route": "GRAPH",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 2.43
+        },
+        {
+          "id": "q058",
+          "category": "unanswerable",
+          "route": "GRAPH",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.49
+        },
+        {
+          "id": "q059",
+          "category": "unanswerable",
+          "route": "GRAPH",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.63
+        },
+        {
+          "id": "q060",
+          "category": "unanswerable",
+          "route": "GRAPH",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.63
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "top_k": 8,
+      "overall": {
+        "recall_at_k": 0.8396,
+        "mrr": 0.9321,
+        "ndcg_at_k": 0.8224,
+        "evidence_coverage": 0.9645,
+        "graph_entity_recall": 0.9074,
+        "answer_term_coverage": 0.7744,
+        "citation_correctness": 1.0,
+        "non_refusal_rate": 1.0,
+        "refusal_accuracy": 0.0
+      },
+      "by_category": {
+        "single_hop": {
+          "recall_at_k": 1.0,
+          "mrr": 0.9333,
+          "ndcg_at_k": 0.9259,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.8,
+          "answer_term_coverage": 0.95,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "vector_specific": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.875,
+          "answer_term_coverage": 0.5958,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "two_hop": {
+          "recall_at_k": 0.6933,
+          "mrr": 0.95,
+          "ndcg_at_k": 0.7157,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.9333,
+          "answer_term_coverage": 0.8667,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "three_hop": {
+          "recall_at_k": 0.5312,
+          "mrr": 0.8125,
+          "ndcg_at_k": 0.568,
+          "evidence_coverage": 0.9375,
+          "graph_entity_recall": 0.8333,
+          "answer_term_coverage": 0.5687,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "aggregation": {
+          "recall_at_k": 0.8151,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.8163,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 1.0,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "comparison": {
+          "recall_at_k": 0.92,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.902,
+          "evidence_coverage": 0.9,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.85,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "hybrid": {
+          "recall_at_k": 0.9524,
+          "mrr": 0.8571,
+          "ndcg_at_k": 0.8627,
+          "evidence_coverage": 0.869,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.5833,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "unanswerable": {
+          "refusal_accuracy": 0.0
+        }
+      },
+      "latency_ms": {
+        "p50": 1.43,
+        "p95": 2.34,
+        "p99": 2.91,
+        "mean": 1.5322,
+        "vector_mean": 0.3062,
+        "graph_mean": 0.6017
+      },
+      "total_estimated_cost_usd": 0.0,
+      "per_question": [
+        {
+          "id": "q001",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.19
+        },
+        {
+          "id": "q002",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.42
+        },
+        {
+          "id": "q003",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.88
+        },
+        {
+          "id": "q004",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.42
+        },
+        {
+          "id": "q005",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.57
+        },
+        {
+          "id": "q006",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.34
+        },
+        {
+          "id": "q007",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 0.333,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.34
+        },
+        {
+          "id": "q008",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.66
+        },
+        {
+          "id": "q009",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.88
+        },
+        {
+          "id": "q010",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.27
+        },
+        {
+          "id": "q011",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.08
+        },
+        {
+          "id": "q012",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.94
+        },
+        {
+          "id": "q013",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.19
+        },
+        {
+          "id": "q014",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.88
+        },
+        {
+          "id": "q015",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.35
+        },
+        {
+          "id": "q016",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.43
+        },
+        {
+          "id": "q017",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.6
+        },
+        {
+          "id": "q018",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.39
+        },
+        {
+          "id": "q019",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.81
+        },
+        {
+          "id": "q020",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.54
+        },
+        {
+          "id": "q021",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.13
+        },
+        {
+          "id": "q022",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.11
+        },
+        {
+          "id": "q023",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.94
+        },
+        {
+          "id": "q024",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.52
+        },
+        {
+          "id": "q025",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.02
+        },
+        {
+          "id": "q026",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.333,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.08
+        },
+        {
+          "id": "q027",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.25
+        },
+        {
+          "id": "q028",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.55
+        },
+        {
+          "id": "q029",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.18
+        },
+        {
+          "id": "q030",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.91
+        },
+        {
+          "id": "q031",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.35
+        },
+        {
+          "id": "q032",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.33
+        },
+        {
+          "id": "q033",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.56
+        },
+        {
+          "id": "q034",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.4,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.79
+        },
+        {
+          "id": "q035",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.75,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.87
+        },
+        {
+          "id": "q036",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.4,
+          "mrr": 1.0,
+          "evidence_coverage": 0.5,
+          "latency_ms": 1.74
+        },
+        {
+          "id": "q037",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.833,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.17
+        },
+        {
+          "id": "q038",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.13
+        },
+        {
+          "id": "q039",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.857,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.88
+        },
+        {
+          "id": "q040",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.43
+        },
+        {
+          "id": "q041",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.02
+        },
+        {
+          "id": "q042",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.51
+        },
+        {
+          "id": "q043",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.28
+        },
+        {
+          "id": "q044",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.24
+        },
+        {
+          "id": "q045",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.0
+        },
+        {
+          "id": "q046",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.19
+        },
+        {
+          "id": "q047",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.33
+        },
+        {
+          "id": "q048",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 0.5,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.34
+        },
+        {
+          "id": "q049",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.54
+        },
+        {
+          "id": "q050",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.04
+        },
+        {
+          "id": "q051",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.33
+        },
+        {
+          "id": "q052",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 0.333,
+          "latency_ms": 1.85
+        },
+        {
+          "id": "q053",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.19
+        },
+        {
+          "id": "q054",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.16
+        },
+        {
+          "id": "q055",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.45
+        },
+        {
+          "id": "q056",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 0.8
+        },
+        {
+          "id": "q057",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.43
+        },
+        {
+          "id": "q058",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 0.65
+        },
+        {
+          "id": "q059",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 0.71
+        },
+        {
+          "id": "q060",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 0.75
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "mode": "hybrid_rerank",
+      "top_k": 8,
+      "overall": {
+        "recall_at_k": 0.8396,
+        "mrr": 0.963,
+        "ndcg_at_k": 0.8379,
+        "evidence_coverage": 0.9645,
+        "graph_entity_recall": 0.9074,
+        "answer_term_coverage": 0.7651,
+        "citation_correctness": 1.0,
+        "non_refusal_rate": 1.0,
+        "refusal_accuracy": 0.0
+      },
+      "by_category": {
+        "single_hop": {
+          "recall_at_k": 1.0,
+          "mrr": 0.95,
+          "ndcg_at_k": 0.9551,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.8,
+          "answer_term_coverage": 0.95,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "vector_specific": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.875,
+          "answer_term_coverage": 0.5333,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "two_hop": {
+          "recall_at_k": 0.6933,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.728,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.9333,
+          "answer_term_coverage": 0.8667,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "three_hop": {
+          "recall_at_k": 0.5312,
+          "mrr": 0.875,
+          "ndcg_at_k": 0.5969,
+          "evidence_coverage": 0.9375,
+          "graph_entity_recall": 0.8333,
+          "answer_term_coverage": 0.5687,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "aggregation": {
+          "recall_at_k": 0.8151,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.8319,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 1.0,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "comparison": {
+          "recall_at_k": 0.92,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.9097,
+          "evidence_coverage": 0.9,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.85,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "hybrid": {
+          "recall_at_k": 0.9524,
+          "mrr": 0.9286,
+          "ndcg_at_k": 0.8714,
+          "evidence_coverage": 0.869,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.5833,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "unanswerable": {
+          "refusal_accuracy": 0.0
+        }
+      },
+      "latency_ms": {
+        "p50": 2.02,
+        "p95": 3.21,
+        "p99": 4.11,
+        "mean": 2.086,
+        "vector_mean": 0.3528,
+        "graph_mean": 0.77
+      },
+      "total_estimated_cost_usd": 0.0,
+      "per_question": [
+        {
+          "id": "q001",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.27
+        },
+        {
+          "id": "q002",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.82
+        },
+        {
+          "id": "q003",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.01
+        },
+        {
+          "id": "q004",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.89
+        },
+        {
+          "id": "q005",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.03
+        },
+        {
+          "id": "q006",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.75
+        },
+        {
+          "id": "q007",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.35
+        },
+        {
+          "id": "q008",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.13
+        },
+        {
+          "id": "q009",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.11
+        },
+        {
+          "id": "q010",
+          "category": "single_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.79
+        },
+        {
+          "id": "q011",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.3
+        },
+        {
+          "id": "q012",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.15
+        },
+        {
+          "id": "q013",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.31
+        },
+        {
+          "id": "q014",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.07
+        },
+        {
+          "id": "q015",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.87
+        },
+        {
+          "id": "q016",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.93
+        },
+        {
+          "id": "q017",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.16
+        },
+        {
+          "id": "q018",
+          "category": "vector_specific",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.39
+        },
+        {
+          "id": "q019",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.87
+        },
+        {
+          "id": "q020",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 4.11
+        },
+        {
+          "id": "q021",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.84
+        },
+        {
+          "id": "q022",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.86
+        },
+        {
+          "id": "q023",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.88
+        },
+        {
+          "id": "q024",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.32
+        },
+        {
+          "id": "q025",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.03
+        },
+        {
+          "id": "q026",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.333,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.65
+        },
+        {
+          "id": "q027",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.9
+        },
+        {
+          "id": "q028",
+          "category": "two_hop",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.0
+        },
+        {
+          "id": "q029",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.19
+        },
+        {
+          "id": "q030",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.09
+        },
+        {
+          "id": "q031",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.69
+        },
+        {
+          "id": "q032",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.86
+        },
+        {
+          "id": "q033",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.59
+        },
+        {
+          "id": "q034",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.4,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.08
+        },
+        {
+          "id": "q035",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.63
+        },
+        {
+          "id": "q036",
+          "category": "three_hop",
+          "route": "HYBRID",
+          "recall_at_k": 0.4,
+          "mrr": 1.0,
+          "evidence_coverage": 0.5,
+          "latency_ms": 3.15
+        },
+        {
+          "id": "q037",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.833,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.1
+        },
+        {
+          "id": "q038",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.5
+        },
+        {
+          "id": "q039",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.857,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.02
+        },
+        {
+          "id": "q040",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.37
+        },
+        {
+          "id": "q041",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.15
+        },
+        {
+          "id": "q042",
+          "category": "aggregation",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.89
+        },
+        {
+          "id": "q043",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.04
+        },
+        {
+          "id": "q044",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.66
+        },
+        {
+          "id": "q045",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.45
+        },
+        {
+          "id": "q046",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.06
+        },
+        {
+          "id": "q047",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 2.69
+        },
+        {
+          "id": "q048",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 2.84
+        },
+        {
+          "id": "q049",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.06
+        },
+        {
+          "id": "q050",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.52
+        },
+        {
+          "id": "q051",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.76
+        },
+        {
+          "id": "q052",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 0.333,
+          "latency_ms": 2.98
+        },
+        {
+          "id": "q053",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.37
+        },
+        {
+          "id": "q054",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.43
+        },
+        {
+          "id": "q055",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 2.86
+        },
+        {
+          "id": "q056",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.87
+        },
+        {
+          "id": "q057",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 3.21
+        },
+        {
+          "id": "q058",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.88
+        },
+        {
+          "id": "q059",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.69
+        },
+        {
+          "id": "q060",
+          "category": "unanswerable",
+          "route": "HYBRID",
+          "refusal_accuracy": 0.0,
+          "latency_ms": 1.69
+        }
+      ]
+    },
+    "auto": {
+      "mode": "auto",
+      "top_k": 8,
+      "overall": {
+        "recall_at_k": 0.8574,
+        "mrr": 0.9043,
+        "ndcg_at_k": 0.8145,
+        "evidence_coverage": 0.9599,
+        "graph_entity_recall": 0.7593,
+        "answer_term_coverage": 0.7753,
+        "citation_correctness": 1.0,
+        "non_refusal_rate": 1.0,
+        "refusal_accuracy": 1.0,
+        "router_accuracy": 1.0
+      },
+      "by_category": {
+        "single_hop": {
+          "recall_at_k": 1.0,
+          "mrr": 0.8333,
+          "ndcg_at_k": 0.8794,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.6,
+          "answer_term_coverage": 0.95,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "vector_specific": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_k": 1.0,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.125,
+          "answer_term_coverage": 0.6583,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "two_hop": {
+          "recall_at_k": 0.7267,
+          "mrr": 0.95,
+          "ndcg_at_k": 0.7165,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 0.9333,
+          "answer_term_coverage": 0.8667,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "three_hop": {
+          "recall_at_k": 0.5417,
+          "mrr": 0.8125,
+          "ndcg_at_k": 0.5578,
+          "evidence_coverage": 0.9062,
+          "graph_entity_recall": 0.8333,
+          "answer_term_coverage": 0.5125,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "aggregation": {
+          "recall_at_k": 0.9056,
+          "mrr": 0.9167,
+          "ndcg_at_k": 0.8354,
+          "evidence_coverage": 1.0,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 1.0,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "comparison": {
+          "recall_at_k": 0.92,
+          "mrr": 1.0,
+          "ndcg_at_k": 0.902,
+          "evidence_coverage": 0.9,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.85,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "hybrid": {
+          "recall_at_k": 0.9524,
+          "mrr": 0.8571,
+          "ndcg_at_k": 0.8627,
+          "evidence_coverage": 0.869,
+          "graph_entity_recall": 1.0,
+          "answer_term_coverage": 0.5833,
+          "citation_correctness": 1.0,
+          "non_refusal_rate": 1.0
+        },
+        "unanswerable": {
+          "refusal_accuracy": 1.0
+        }
+      },
+      "latency_ms": {
+        "p50": 1.58,
+        "p95": 3.13,
+        "p99": 5.2,
+        "mean": 1.8037,
+        "vector_mean": 0.3386,
+        "graph_mean": 0.9002
+      },
+      "total_estimated_cost_usd": 0.0,
+      "per_question": [
+        {
+          "id": "q001",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.3
+        },
+        {
+          "id": "q002",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.99
+        },
+        {
+          "id": "q003",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.19
+        },
+        {
+          "id": "q004",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.81
+        },
+        {
+          "id": "q005",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.333,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.98
+        },
+        {
+          "id": "q006",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.67
+        },
+        {
+          "id": "q007",
+          "category": "single_hop",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.9
+        },
+        {
+          "id": "q008",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.96
+        },
+        {
+          "id": "q009",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.99
+        },
+        {
+          "id": "q010",
+          "category": "single_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.74
+        },
+        {
+          "id": "q011",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.11
+        },
+        {
+          "id": "q012",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 0.99
+        },
+        {
+          "id": "q013",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.22
+        },
+        {
+          "id": "q014",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.08
+        },
+        {
+          "id": "q015",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.15
+        },
+        {
+          "id": "q016",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.23
+        },
+        {
+          "id": "q017",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.14
+        },
+        {
+          "id": "q018",
+          "category": "vector_specific",
+          "route": "VECTOR",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.15
+        },
+        {
+          "id": "q019",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.48
+        },
+        {
+          "id": "q020",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.75,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 5.2
+        },
+        {
+          "id": "q021",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.08
+        },
+        {
+          "id": "q022",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.333,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.81
+        },
+        {
+          "id": "q023",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.53
+        },
+        {
+          "id": "q024",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.4
+        },
+        {
+          "id": "q025",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.39
+        },
+        {
+          "id": "q026",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.49
+        },
+        {
+          "id": "q027",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.26
+        },
+        {
+          "id": "q028",
+          "category": "two_hop",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.7
+        },
+        {
+          "id": "q029",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.17
+        },
+        {
+          "id": "q030",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.667,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.0
+        },
+        {
+          "id": "q031",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.09
+        },
+        {
+          "id": "q032",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.49
+        },
+        {
+          "id": "q033",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.4,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 1.86
+        },
+        {
+          "id": "q034",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.6,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.14
+        },
+        {
+          "id": "q035",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.5,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.1
+        },
+        {
+          "id": "q036",
+          "category": "three_hop",
+          "route": "GRAPH",
+          "recall_at_k": 0.4,
+          "mrr": 0.5,
+          "evidence_coverage": 0.5,
+          "latency_ms": 2.71
+        },
+        {
+          "id": "q037",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 0.833,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.2
+        },
+        {
+          "id": "q038",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 0.8,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.05
+        },
+        {
+          "id": "q039",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.58
+        },
+        {
+          "id": "q040",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 0.8,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 1.99
+        },
+        {
+          "id": "q041",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.13
+        },
+        {
+          "id": "q042",
+          "category": "aggregation",
+          "route": "GRAPH",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.15
+        },
+        {
+          "id": "q043",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.5
+        },
+        {
+          "id": "q044",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 2.49
+        },
+        {
+          "id": "q045",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.08
+        },
+        {
+          "id": "q046",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 0.6,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.06
+        },
+        {
+          "id": "q047",
+          "category": "comparison",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 0.75,
+          "latency_ms": 3.13
+        },
+        {
+          "id": "q048",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 0.667,
+          "mrr": 0.5,
+          "evidence_coverage": 0.75,
+          "latency_ms": 2.92
+        },
+        {
+          "id": "q049",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 3.09
+        },
+        {
+          "id": "q050",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.01
+        },
+        {
+          "id": "q051",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.06
+        },
+        {
+          "id": "q052",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "evidence_coverage": 0.333,
+          "latency_ms": 2.45
+        },
+        {
+          "id": "q053",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.99
+        },
+        {
+          "id": "q054",
+          "category": "hybrid",
+          "route": "HYBRID",
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "evidence_coverage": 1.0,
+          "latency_ms": 2.78
+        },
+        {
+          "id": "q055",
+          "category": "unanswerable",
+          "route": "REFUSE",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.8
+        },
+        {
+          "id": "q056",
+          "category": "unanswerable",
+          "route": "REFUSE",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.71
+        },
+        {
+          "id": "q057",
+          "category": "unanswerable",
+          "route": "REFUSE",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.73
+        },
+        {
+          "id": "q058",
+          "category": "unanswerable",
+          "route": "REFUSE",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.54
+        },
+        {
+          "id": "q059",
+          "category": "unanswerable",
+          "route": "REFUSE",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.63
+        },
+        {
+          "id": "q060",
+          "category": "unanswerable",
+          "route": "REFUSE",
+          "refusal_accuracy": 1.0,
+          "latency_ms": 0.65
+        }
+      ]
+    }
+  },
+  "failure_exercises": {
+    "exercise_1_no_entity_resolution": {
+      "entities_with_er": 63,
+      "entities_without_er": 94,
+      "fragmentation_ratio": 1.49,
+      "multihop_recall_with_er": 0.6444,
+      "multihop_recall_without_er": 0.6398,
+      "multihop_evidence_with_er": 0.9583,
+      "multihop_evidence_without_er": 0.9583
+    },
+    "exercise_3_high_top_k": {
+      "k8_recall": 0.7481,
+      "k30_recall": 0.9435,
+      "k8_mrr": 0.8602,
+      "k30_mrr": 0.8602,
+      "k8_p95_ms": 1.57,
+      "k30_p95_ms": 1.57
+    },
+    "exercise_4_graph_disabled_multihop": {
+      "vector_only_recall": 0.5194,
+      "hybrid_recall": 0.6213,
+      "vector_only_evidence": 0.7546,
+      "hybrid_evidence": 0.9722,
+      "recall_delta_hybrid_vs_vector": 0.1019
+    },
+    "exercise_5_false_edge_injection": {
+      "injected_edge": "SignalGrid AFFECTED_BY CVE-2026-1042",
+      "generator_repeated_false_fact": true
+    },
+    "exercise_6_broken_citation_blocked": {
+      "validator_caught_invalid": true,
+      "invalid_citations": [
+        "[doc_999:doc_999_sec_00_chunk_000]"
+      ],
+      "action_taken": "refused",
+      "returned_citations_count": 0,
+      "cleaned_answer": "Response blocked by citation validator: answer contained unverified citations."
+    },
+    "exercise_acl_enforcement": {
+      "engineer_saw_doc_029": false,
+      "security_admin_saw_doc_029": true
+    }
+  }
+}

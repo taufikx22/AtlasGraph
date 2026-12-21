@@ -1,0 +1,10 @@
+{
+  "embedder": "local-tfidf",
+  "hybrid_recall_at_k": 0.8396,
+  "hybrid_evidence_coverage": 0.9645,
+  "auto_recall_at_k": 0.8574,
+  "auto_router_accuracy": 1.0,
+  "auto_refusal_accuracy": 1.0,
+  "citation_correctness": 1.0,
+  "er_f1": 1.0
+}

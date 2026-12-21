@@ -1,0 +1,50 @@
+# Render Blueprint — 1-click free-tier Docker deployment (zero required secrets)
+# Default runs in self-contained local mode with baked indexes & deterministic synthesis.
+# Switch to ATLASGRAPH_BACKEND=prod + managed Postgres/pgvector & Neo4j AuraDB anytime.
+services:
+  - type: web
+    name: atlasgraph
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/api.Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    autoDeploy: true
+    envVars:
+      - key: ATLASGRAPH_ENV
+        value: production
+      - key: ATLASGRAPH_BACKEND
+        value: local
+      - key: ATLASGRAPH_PUBLIC_DEMO
+        value: "true"
+      - key: ATLASGRAPH_EMBEDDING_PROVIDER
+        value: tfidf
+      - key: ATLASGRAPH_EMBEDDING_DIM
+        value: "384"
+      - key: ATLASGRAPH_LLM_PROVIDER
+        value: deterministic
+      - key: ATLASGRAPH_ENABLE_RAW_DOC_LOGS
+        value: "false"
+      # Optional: add any of these in the Render Dashboard (no sync: false required for 1-click deploy)
+      # - key: ATLASGRAPH_API_KEY
+      #   sync: false          # Protects /admin/* (and /query if ATLASGRAPH_PUBLIC_DEMO=false)
+      # - key: GROQ_API_KEY
+      #   sync: false          # Set ATLASGRAPH_LLM_PROVIDER=groq (or auto) to enable live Claude-style synthesis
+      # - key: NVIDIA_API_KEY
+      #   sync: false          # Optional NVIDIA NIM failover (qwen/qwen4-35b-a3b)
+      # - key: MUNITO_API_KEY
+      #   sync: false          # Optional Munito EU failover (deepseek-ai/deepseek-v4-flash)
+      # - key: MUNITO_BASE_URL
+      #   value: https://api.munito.ai/inference/v1
+      #
+      # Optional production database mode (Neon/Supabase pgvector + Neo4j AuraDB):
+      # - key: ATLASGRAPH_BACKEND
+      #   value: prod
+      # - key: ATLASGRAPH_POSTGRES_DSN
+      #   sync: false          # e.g. postgresql://user:pass@host/db?sslmode=require
+      # - key: ATLASGRAPH_NEO4J_URI
+      #   sync: false          # e.g. neo4j+s://xxxx.databases.neo4j.io
+      # - key: ATLASGRAPH_NEO4J_USER
+      #   sync: false
+      # - key: ATLASGRAPH_NEO4J_PASSWORD
+      #   sync: false

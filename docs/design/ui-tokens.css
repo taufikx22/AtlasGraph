@@ -1,0 +1,352 @@
+/* ==========================================================================
+   AtlasGraph UI Design System — Editorial Light Bento + Left Control Sidebar
+   Inspired by Vercel & Stripe Dashboard precision aesthetics
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-sidebar: #FBFBFD;
+  --bg-subtle: #F1F5F9;
+  --bg-code: #F8FAFC;
+
+  /* Borders (1px hairline discipline — avoid heavy drop shadows) */
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-active: #6366F1;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Brand & Semantic Accents */
+  --brand-navy: #1E1B4B;
+  --brand-indigo: #4F46E5;
+  --brand-indigo-soft: #EEF2FF;
+  --brand-blue: #2563EB;
+  --btn-primary-bg: #0F172A;
+  --btn-primary-hover: #1E293B;
+
+  /* Entity & Status Semantics */
+  --status-verified: #059669;
+  --status-verified-bg: #ECFDF5;
+  --status-verified-border: #A7F3D0;
+
+  --entity-product: #4F46E5;
+  --entity-product-bg: #EEF2FF;
+  --entity-service: #2563EB;
+  --entity-service-bg: #EFF6FF;
+  --entity-component: #0D9488;
+  --entity-component-bg: #F0FDFA;
+  --entity-vuln: #DC2626;
+  --entity-vuln-bg: #FEF2F2;
+  --entity-policy: #D97706;
+  --entity-policy-bg: #FFFBEB;
+
+  /* Layout Dimensions */
+  --header-height: 56px;
+  --tabs-height: 44px;
+  --sidebar-width: 244px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Minimal Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Header + Sub-nav Tabs */
+.ag-topbar {
+  height: var(--header-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ag-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ag-brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.ag-brand-subtitle {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.ag-tabs {
+  height: var(--tabs-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ag-tab {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  padding: 0 2px;
+}
+
+.ag-tab.is-active {
+  color: var(--brand-indigo);
+  border-bottom-color: var(--brand-indigo);
+  font-weight: 600;
+}
+
+/* App Shell: Fixed Left Control Rail + Fluid Main Workspace */
+.ag-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: calc(100vh - var(--header-height) - var(--tabs-height));
+}
+
+.ag-sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ag-sidebar-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+.ag-mode-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ag-mode-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.ag-mode-btn.is-active {
+  background: var(--brand-indigo-soft);
+  border-color: var(--border-active);
+  color: var(--brand-indigo);
+  font-weight: 600;
+}
+
+/* Main Content Area */
+.ag-main {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Single-Row Command Search Bar */
+.ag-query-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  box-shadow: var(--shadow-xs);
+}
+
+.ag-query-input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: transparent;
+  padding: 4px 6px;
+}
+
+.ag-run-btn {
+  background: var(--btn-primary-bg);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ag-run-btn:hover {
+  background: var(--btn-primary-hover);
+}
+
+/* 3-Column Bento Grid (Left: Answer+Evidence | Center: Graph | Right: Trace) */
+.ag-bento {
+  display: grid;
+  grid-template-columns: minmax(290px, 1.05fr) minmax(420px, 1.75fr) minmax(270px, 0.95fr);
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.ag-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ag-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ag-card-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ag-card-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.ag-card-body {
+  padding: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Subtle Dot-Grid Canvas for Graph Path Explorer */
+.ag-graph-canvas {
+  position: relative;
+  min-height: 460px;
+  background-color: #FCFDFE;
+  background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Inline Clickable Citation Pill */
+.ag-citation {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--brand-indigo);
+  background: var(--brand-indigo-soft);
+  border-radius: 4px;
+  padding: 1px 5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ag-citation:hover {
+  background: #E0E7FF;
+}
+
+/* Parameterized Cypher Code Box */
+.ag-cypher-box {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  color: var(--text-primary);
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* Responsive Collapse */
+@media (max-width: 1280px) {
+  .ag-bento {
+    grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.5fr);
+  }
+  .ag-trace-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .ag-shell {
+    grid-template-columns: 1fr;
+  }
+  .ag-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .ag-bento {
+    grid-template-columns: 1fr;
+  }
+}

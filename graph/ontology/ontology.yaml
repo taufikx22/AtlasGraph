@@ -1,0 +1,100 @@
+# AtlasGraph Bounded Ontology (v1.0)
+# Domain: Enterprise Cloud-Native Technical-Product Ecosystem ("Meridian Cloud" Benchmark Corpus)
+# Design rule: Constrained schema (10 entity types, 10 relationship types) to prevent
+# unconstrained graph fragmentation and enable parameterized Cypher query templates.
+
+version: "1.0.0"
+domain: "enterprise_technical_ecosystem"
+
+entity_types:
+  Company:
+    description: "Parent corporation, subsidiary, or third-party vendor operating products or services."
+    core: true
+    examples: ["Meridian Cloud Corp", "Stratos Security GmbH", "Helios Data Systems"]
+  Product:
+    description: "Customer-facing software or cloud platform offering."
+    core: true
+    examples: ["AtlasPay", "SignalGrid", "VaultEdge"]
+  Service:
+    description: "Deployed runtime microservice or managed platform service."
+    core: true
+    examples: ["CoreAuth Service", "TokenBroker", "LedgerCore"]
+  Component:
+    description: "Reusable library, module, middleware, or internal subsystem."
+    core: true
+    examples: ["jwt-verify-lib", "tls-terminator", "audit-emitter"]
+  Vulnerability:
+    description: "Published security vulnerability or CVE identifier."
+    core: true
+    examples: ["CVE-2026-1042", "CVE-2026-1187", "CVE-2025-8831"]
+  Technology:
+    description: "Underlying open-source runtime, database, protocol, or infrastructure tech."
+    core: false
+    examples: ["PostgreSQL", "Kafka", "OpenTelemetry", "mTLS"]
+  Version:
+    description: "Specific software release version of a product, service, or component."
+    core: false
+    examples: ["v2.4.1", "v3.1.0", "v1.9.4"]
+  Incident:
+    description: "Recorded production outage, security event, or postmortem."
+    core: false
+    examples: ["INC-2026-019", "INC-2026-034", "INC-2025-112"]
+  Standard:
+    description: "Regulatory framework, security compliance standard, or technical specification."
+    core: false
+    examples: ["SOC 2 Type II", "PCI-DSS 4.0", "ISO 27001", "OAuth 2.1"]
+  Document:
+    description: "Authoritative source document providing chunk-level provenance."
+    core: false
+    examples: ["doc_001", "doc_014"]
+
+relationship_types:
+  OWNS:
+    description: "Company or subsidiary owns/operates a Product, Service, or Component."
+    source_types: ["Company"]
+    target_types: ["Company", "Product", "Service", "Component"]
+  DEPENDS_ON:
+    description: "Runtime or operational dependency where failure propagates from target to source."
+    source_types: ["Product", "Service", "Component"]
+    target_types: ["Service", "Component", "Technology"]
+  USES:
+    description: "Non-critical or build/tooling usage of a Technology or Component."
+    source_types: ["Product", "Service", "Component"]
+    target_types: ["Component", "Technology"]
+  PART_OF:
+    description: "Structural containment (e.g., Component in Service, Service in Product, Subsidiary in Company)."
+    source_types: ["Service", "Component", "Company"]
+    target_types: ["Product", "Service", "Company"]
+  AFFECTED_BY:
+    description: "Entity is impacted by a Vulnerability or Incident."
+    source_types: ["Product", "Service", "Component", "Version"]
+    target_types: ["Vulnerability", "Incident"]
+  FIXED_IN:
+    description: "Vulnerability or Incident remediation shipped in a specific Version."
+    source_types: ["Vulnerability", "Incident"]
+    target_types: ["Version"]
+  IMPLEMENTS:
+    description: "Entity satisfies or conforms to a technical or regulatory Standard."
+    source_types: ["Product", "Service", "Component"]
+    target_types: ["Standard"]
+  COMPATIBLE_WITH:
+    description: "Declared compatibility between Versions, Products, Services, or Technologies."
+    source_types: ["Product", "Service", "Component", "Version"]
+    target_types: ["Product", "Service", "Technology", "Version"]
+  RELEASED_AS:
+    description: "Product, Service, or Component published under a specific Version."
+    source_types: ["Product", "Service", "Component"]
+    target_types: ["Version"]
+  MENTIONED_IN:
+    description: "Provenance link connecting an entity to its source Document."
+    source_types: ["Company", "Product", "Service", "Component", "Technology", "Version", "Incident", "Vulnerability", "Standard"]
+    target_types: ["Document"]
+
+resolution_rules:
+  exact_normalized_threshold: 1.0
+  string_similarity_merge_threshold: 0.90
+  string_similarity_review_threshold: 0.78
+  embedding_similarity_merge_threshold: 0.92
+  require_same_entity_type: true
+  prevent_version_mismatch_merge: true
+  quarantine_ambiguous_pairs: true

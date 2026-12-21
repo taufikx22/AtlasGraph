@@ -1,0 +1,92 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: atlasgraph-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-atlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-atlas}
+      POSTGRES_DB: ${POSTGRES_DB:-atlasgraph}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-atlas} -d ${POSTGRES_DB:-atlasgraph}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5.25-community
+    container_name: atlasgraph-neo4j
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-atlasgraph-dev-password}
+      NEO4J_PLUGINS: '[]'
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4jdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7474 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+    container_name: atlasgraph-api
+    environment:
+      ATLASGRAPH_ENV: ${ATLASGRAPH_ENV:-production}
+      ATLASGRAPH_BACKEND: ${ATLASGRAPH_BACKEND:-prod}
+      ATLASGRAPH_API_KEY: ${ATLASGRAPH_API_KEY:-}
+      ATLASGRAPH_EMBEDDING_PROVIDER: ${ATLASGRAPH_EMBEDDING_PROVIDER:-tfidf}
+      ATLASGRAPH_EMBEDDING_DIM: ${ATLASGRAPH_EMBEDDING_DIM:-384}
+      ATLASGRAPH_LLM_PROVIDER: ${ATLASGRAPH_LLM_PROVIDER:-auto}
+      ATLASGRAPH_GROQ_MODEL: ${ATLASGRAPH_GROQ_MODEL:-openai/gpt-oss-120b}
+      ATLASGRAPH_NVIDIA_MODEL: ${ATLASGRAPH_NVIDIA_MODEL:-qwen/qwen4-35b-a3b}
+      ATLASGRAPH_MUNITO_MODEL: ${ATLASGRAPH_MUNITO_MODEL:-deepseek-ai/deepseek-v4-flash}
+      ATLASGRAPH_POSTGRES_DSN: postgresql://${POSTGRES_USER:-atlas}:${POSTGRES_PASSWORD:-atlas}@postgres:5432/${POSTGRES_DB:-atlasgraph}
+      ATLASGRAPH_NEO4J_URI: bolt://neo4j:7687
+      ATLASGRAPH_NEO4J_USER: ${NEO4J_USER:-neo4j}
+      ATLASGRAPH_NEO4J_PASSWORD: ${NEO4J_PASSWORD:-atlasgraph-dev-password}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      MUNITO_API_KEY: ${MUNITO_API_KEY:-}
+      MUNITO_BASE_URL: ${MUNITO_BASE_URL:-https://api.munito.ai/inference/v1}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    container_name: atlasgraph-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: atlasgraph-grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+
+volumes:
+  pgdata:
+  neo4jdata:

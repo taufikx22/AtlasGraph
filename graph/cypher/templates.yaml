@@ -1,0 +1,140 @@
+# Approved, parameterized Cypher query templates.
+# SECURITY RULE: The LLM NEVER writes arbitrary Cypher.
+# The router selects a template_name from this registry and passes validated parameters only.
+
+version: "1.0.0"
+
+templates:
+  entity_lookup:
+    description: "Look up an entity and its direct incoming/outgoing provenance edges."
+    params: ["entity_id", "limit"]
+    cypher: |
+      MATCH (e {id: $entity_id})
+      OPTIONAL MATCH (e)-[r]->(t)
+      WHERE type(r) <> 'MENTIONED_IN'
+      OPTIONAL MATCH (s)-[ri]->(e)
+      WHERE type(ri) <> 'MENTIONED_IN'
+      RETURN e, r, t, s, ri
+      LIMIT $limit
+
+  entity_owners:
+    description: "Find companies or subsidiaries that own a product, service, or component."
+    params: ["entity_id", "limit"]
+    cypher: |
+      MATCH path = (c:Company)-[:OWNS|PART_OF*1..2]->(e {id: $entity_id})
+      RETURN path
+      LIMIT $limit
+
+  company_portfolio:
+    description: "List products, services, and components owned by a company or its subsidiaries."
+    params: ["entity_id", "limit"]
+    cypher: |
+      MATCH path = (c:Company {id: $entity_id})-[:OWNS|PART_OF*1..2]->(target)
+      WHERE NOT target:Document
+      RETURN path
+      LIMIT $limit
+
+  company_blast_radius:
+    description: "Find products and services depending on entities owned by a company."
+    params: ["entity_id", "max_hops", "limit"]
+    cypher: |
+      MATCH path = (c:Company {id: $entity_id})-[:OWNS]->(owned)<-[:DEPENDS_ON|USES|PART_OF*1..3]-(consumer)
+      WHERE NOT consumer:Document
+      RETURN path
+      LIMIT $limit
+
+  reverse_dependencies:
+    description: "Find services, components, and products that depend on or use an entity."
+    params: ["entity_id", "max_hops", "limit"]
+    cypher: |
+      MATCH path = (consumer)-[:DEPENDS_ON|USES|PART_OF*1..3]->(target {id: $entity_id})
+      RETURN path
+      LIMIT $limit
+
+  dependencies_transitive:
+    description: "Find downstream runtime dependencies of an entity up to max_hops."
+    params: ["entity_id", "max_hops", "limit"]
+    cypher: |
+      MATCH path = (src {id: $entity_id})-[:DEPENDS_ON|USES*1..3]->(dep)
+      RETURN path
+      LIMIT $limit
+
+  entity_vulnerabilities:
+    description: "Find vulnerabilities or incidents affecting an entity or its dependencies."
+    params: ["entity_id", "max_hops", "limit"]
+    cypher: |
+      MATCH path = (src {id: $entity_id})-[:DEPENDS_ON|USES*0..3]->(comp)-[:AFFECTED_BY]->(v)
+      WHERE v:Vulnerability OR v:Incident
+      RETURN path
+      LIMIT $limit
+
+  vuln_fix:
+    description: "Find the version in which a vulnerability or incident was fixed, and affected entities."
+    params: ["entity_id", "limit"]
+    cypher: |
+      MATCH path = (target)-[:AFFECTED_BY]->(v {id: $entity_id})
+      OPTIONAL MATCH fix_path = (v)-[:FIXED_IN]->(ver:Version)
+      RETURN path, fix_path
+      LIMIT $limit
+
+  vuln_blast_radius:
+    description: "Trace transitive blast radius from a vulnerability/incident through dependencies to products."
+    params: ["entity_id", "max_hops", "limit"]
+    cypher: |
+      MATCH path = (consumer)-[:DEPENDS_ON|USES|PART_OF*0..3]->(direct)-[:AFFECTED_BY]->(v {id: $entity_id})
+      OPTIONAL MATCH (v)-[:FIXED_IN]->(ver:Version)
+      RETURN path, ver
+      LIMIT $limit
+
+  impact_owners:
+    description: "Trace from a vulnerability, incident, or component to owning subsidiaries and parent company."
+    params: ["entity_id", "limit"]
+    cypher: |
+      MATCH path = (c:Company)-[:OWNS|PART_OF*1..2]->(asset)-[:DEPENDS_ON|USES|AFFECTED_BY*0..3]->(target {id: $entity_id})
+      RETURN path
+      LIMIT $limit
+
+  standard_implementers:
+    description: "List entities implementing a given compliance or technical standard."
+    params: ["entity_id", "limit"]
+    cypher: |
+      MATCH path = (e)-[:IMPLEMENTS]->(s:Standard {id: $entity_id})
+      RETURN path
+      LIMIT $limit
+
+  standards_impact:
+    description: "Find compliance standards potentially impacted by a component, service, or incident."
+    params: ["entity_id", "max_hops", "limit"]
+    cypher: |
+      MATCH path = (s:Standard)<-[:IMPLEMENTS]-(e)-[:DEPENDS_ON|USES|AFFECTED_BY*0..3]->(target {id: $entity_id})
+      RETURN path
+      LIMIT $limit
+
+  entity_comparison:
+    description: "Fetch 1-hop neighborhood for two entities to support grounded side-by-side comparison."
+    params: ["entity_id", "target_entity_id", "limit"]
+    cypher: |
+      MATCH (e)
+      WHERE e.id IN [$entity_id, $target_entity_id]
+      OPTIONAL MATCH (e)-[r]-(n)
+      WHERE type(r) <> 'MENTIONED_IN'
+      RETURN e, r, n
+      LIMIT $limit
+
+  shortest_path:
+    description: "Find shortest undirected relationship path between two resolved entities."
+    params: ["entity_id", "target_entity_id", "max_hops"]
+    cypher: |
+      MATCH (a {id: $entity_id}), (b {id: $target_entity_id})
+      MATCH path = shortestPath((a)-[*1..5]-(b))
+      RETURN path
+      LIMIT 5
+
+  entity_neighborhood:
+    description: "Return local graph neighborhood for visualization and UI inspection."
+    params: ["entity_id", "max_hops", "limit"]
+    cypher: |
+      MATCH path = (e {id: $entity_id})-[*1..2]-(n)
+      WHERE ALL(r IN relationships(path) WHERE type(r) <> 'MENTIONED_IN')
+      RETURN path
+      LIMIT $limit

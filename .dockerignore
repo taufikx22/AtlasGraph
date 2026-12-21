@@ -1,0 +1,28 @@
+# Secrets & local configs
+.env
+*.pem
+*.key
+.git
+.gitignore
+
+# Local spec / zip packs
+1_Knowledge_Graph_RAG_Enterprise_Data.md
+*.zip
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Generated local indexes (rebuilt cleanly at startup or via scripts/ingest.py)
+data/normalized/
+data/chunks/
+data/index/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
