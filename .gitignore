@@ -36,3 +36,7 @@ data/index/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local IDE/agent rules
+.agents/
+docs/design/antigravity-import-guide.md
