@@ -238,6 +238,39 @@
   .ag-ex-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px; background: #FCFDFE; }
   .ag-ex-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
   .ag-ex-body { font-size: 12px; color: var(--text-secondary); line-height: 1.48; }
+
+  /* Corpus Guide & Smart Refusal Suggestions */
+  .ag-corpus-pill.clickable { cursor: pointer; }
+  .ag-corpus-pill.clickable:hover { background: #D1FAE5; }
+  .ag-refuse-help {
+    margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+    background: #F8FAFC; border: 1px solid var(--border-subtle);
+  }
+  .ag-refuse-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 7px; }
+  .ag-suggest-list { display: flex; flex-direction: column; gap: 5px; }
+  .ag-suggest-btn {
+    text-align: left; font-family: var(--font-sans); font-size: 12px; color: var(--brand-indigo);
+    background: var(--bg-surface); border: 1px solid #C7D2FE; border-radius: 6px;
+    padding: 6px 9px; cursor: pointer; transition: background 0.12s;
+  }
+  .ag-suggest-btn:hover { background: var(--brand-indigo-soft); }
+  .ag-guide-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+  @media (max-width: 1100px) { .ag-guide-grid { grid-template-columns: 1fr; } }
+  .ag-ent-group { margin-bottom: 12px; }
+  .ag-ent-group:last-child { margin-bottom: 0; }
+  .ag-ent-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px; }
+  .ag-ent-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ag-ent-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 9px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle); background: var(--bg-surface);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--text-primary);
+    cursor: pointer; transition: border-color 0.12s, background 0.12s;
+  }
+  .ag-ent-chip:hover { border-color: var(--border-active); background: var(--brand-indigo-soft); color: var(--brand-indigo); }
+  .ag-qcat { margin-bottom: 10px; }
+  .ag-qcat:last-child { margin-bottom: 0; }
+  .ag-doc-list { max-height: 360px; overflow-y: auto; }
 </style>
 </head>
 <body>
@@ -260,7 +293,7 @@
     </div>
   </div>
   <div class="ag-topbar-right">
-    <span class="ag-corpus-pill" id="corpusPill"><span class="ag-corpus-dot off"></span> Loading corpus&hellip;</span>
+    <span class="ag-corpus-pill clickable" id="corpusPill" onclick="switchTab('guide')" title="Browse corpus documents, entities &amp; sample questions"><span class="ag-corpus-dot off"></span> Loading corpus&hellip;</span>
     <a class="ag-nav-link" href="/docs" target="_blank" rel="noopener">OpenAPI</a>
     <a class="ag-nav-link" href="/metrics" target="_blank" rel="noopener">Metrics</a>
   </div>
@@ -270,6 +303,7 @@
 <nav class="ag-tabs" role="tablist">
   <button class="ag-tab is-active" data-tab="explorer" onclick="switchTab('explorer')">Query Explorer</button>
   <button class="ag-tab" data-tab="compare" onclick="switchTab('compare')">Side-by-Side Compare</button>
+  <button class="ag-tab" data-tab="guide" onclick="switchTab('guide')">Corpus Guide</button>
   <button class="ag-tab" data-tab="benchmarks" onclick="switchTab('benchmarks')">Benchmark Results</button>
 </nav>
 
@@ -504,7 +538,34 @@
       </div>
     </section>
 
-    <!-- VIEW 3: BENCHMARK RESULTS -->
+    <!-- VIEW 3: CORPUS GUIDE -->
+    <section id="view-guide" class="ag-view">
+      <div class="ag-guide-grid">
+        <article class="ag-card">
+          <div class="ag-card-header">
+            <h2 class="ag-card-title">Suggested Questions (Click to Run)</h2>
+            <span class="ag-pill indigo">Interactive Examples</span>
+          </div>
+          <div class="ag-card-body" id="guideQuestions"></div>
+        </article>
+        <article class="ag-card">
+          <div class="ag-card-header">
+            <h2 class="ag-card-title">Known Graph Entities</h2>
+            <span class="ag-pill blue">Click Any Entity</span>
+          </div>
+          <div class="ag-card-body" id="guideEntities"></div>
+        </article>
+      </div>
+      <article class="ag-card">
+        <div class="ag-card-header">
+          <h2 class="ag-card-title">Authorized Corpus Documents</h2>
+          <span id="guideDocCount" class="ag-pill green">0 docs</span>
+        </div>
+        <div class="ag-card-body ag-doc-list" id="guideDocs" style="padding-top:4px;"></div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: BENCHMARK RESULTS -->
     <section id="view-benchmarks" class="ag-view">
       <div class="ag-kpi-grid" id="benchKpis"></div>
       <div class="ag-bench-grid">
@@ -581,6 +642,112 @@ let lastAnswerRaw = "";
 let lastGraphPaths = [];
 let templateCatalog = {};
 let benchLoaded = false;
+let guideLoadedRole = null;
+
+const GUIDE_QUESTIONS = [
+  {
+    group: "Multi-Hop Graph Traversal",
+    tag: "GRAPH",
+    cls: "indigo",
+    items: [
+      "Which parent company owns the component affected by CVE-2026-1187?",
+      "Which services depend on KeyCustody Service?",
+      "List all products and services owned by Helios Data Systems.",
+      "Which compliance standards are impacted if audit-emitter has a flaw?",
+    ],
+  },
+  {
+    group: "Policies, SLAs & Narrative (Vector Strength)",
+    tag: "VECTOR",
+    cls: "teal",
+    items: [
+      "How many security custodians are required to unseal a production HSM partition?",
+      "When does SettlementRouter trip its circuit breaker and how long does it stay open?",
+      "How long are SignalGrid raw trace spans retained vs aggregated metric rollups?",
+      "What is the merchant invoice dispute window for Pulse Billing?",
+    ],
+  },
+  {
+    group: "Entity Resolution & Hard-Negative Traps",
+    tag: "ER",
+    cls: "blue",
+    items: [
+      "Which services depend on core-auth-svc?",
+      "Is CoreAuth v1 affected by CVE-2026-1042?",
+      "Compare Pulse API and Pulse Billing.",
+    ],
+  },
+  {
+    group: "Hybrid (Graph + Narrative) & ACL",
+    tag: "HYBRID",
+    cls: "amber",
+    items: [
+      "Which services use Redis and why shouldn't it store financial records?",
+      "Which SignalGrid services were affected by INC-2025-112 and what backpressure rule applies to StreamIngest?",
+      "Which staging build of KeyCustody Service had a timing side-channel?",
+    ],
+  },
+];
+
+function askQuestion(q) {
+  document.getElementById("qInput").value = q;
+  switchTab("explorer");
+  runQuery();
+}
+
+function askEntity(name, type) {
+  const prompt = type === "Vulnerability" || type === "Incident"
+    ? `Which services and products are affected by ${name}?`
+    : type === "Company"
+      ? `List all products and services owned by ${name}.`
+      : type === "Standard"
+        ? `List all entities that implement ${name}.`
+        : `Which services depend on ${name} and what standards or issues affect it?`;
+  askQuestion(prompt);
+}
+
+async function loadCorpusGuide() {
+  const roleVal = document.getElementById("roleSelect").value;
+  if (guideLoadedRole === roleVal) return;
+
+  document.getElementById("guideQuestions").innerHTML = GUIDE_QUESTIONS.map(g =>
+    `<div class="ag-qcat">
+      <div class="ag-ent-label" style="display:flex;align-items:center;gap:6px;">
+        <span class="ag-pill ${g.cls}" style="padding:1px 6px;font-size:9.5px;">${g.tag}</span>
+        <span>${esc(g.group)}</span>
+      </div>
+      <div class="ag-suggest-list">${g.items.map(q =>
+        `<button class="ag-suggest-btn" onclick="askQuestion(${JSON.stringify(q).replace(/"/g, '&quot;')})">${esc(q)}</button>`
+      ).join("")}</div>
+    </div>`
+  ).join("");
+
+  const r = await fetch("/meta/corpus", { headers: { "X-Roles": roleVal } });
+  if (!r.ok) return;
+  const data = await r.json();
+  guideLoadedRole = roleVal;
+
+  const byType = data.entities_by_type || {};
+  document.getElementById("guideEntities").innerHTML = Object.keys(byType).sort().map(t => {
+    const st = ENTITY_STYLE[t] || { fg: "#475569", bg: "#F1F5F9" };
+    return `<div class="ag-ent-group">
+      <div class="ag-ent-label">${esc(t)} (${byType[t].length})</div>
+      <div class="ag-ent-chips">${byType[t].map(e =>
+        `<button class="ag-ent-chip" onclick="askEntity(${JSON.stringify(e.name).replace(/"/g, '&quot;')}, ${JSON.stringify(e.type).replace(/"/g, '&quot;')})">
+          <span class="ag-legend-dot" style="background:${st.fg}"></span>${esc(e.name)}
+        </button>`
+      ).join("")}</div>
+    </div>`;
+  }).join("");
+
+  const docs = data.documents || [];
+  document.getElementById("guideDocCount").textContent = `${docs.length} authorized docs`;
+  document.getElementById("guideDocs").innerHTML = `<table class="ag-table">
+    <thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Published</th><th>Visibility</th></tr></thead>
+    <tbody>${docs.map(d =>
+      `<tr><td class="mono">${esc(d.id)}</td><td>${esc(d.title)}</td><td><span class="ag-pill">${esc(d.document_type)}</span></td><td class="mono">${esc(d.published_at)}</td><td><span class="ag-pill ${d.visibility === "restricted" ? "amber" : "green"}">${esc(d.visibility)}</span></td></tr>`
+    ).join("")}</tbody></table>`;
+}
 
 // Pan/zoom state for Graph Path Explorer
 let gZoom = 1, gPanX = 0, gPanY = 0, gDragging = false, gDragStart = null;
@@ -601,6 +768,7 @@ function switchTab(name) {
   document.querySelectorAll(".ag-tab").forEach(b => b.classList.toggle("is-active", b.dataset.tab === name));
   document.querySelectorAll(".ag-view").forEach(v => v.classList.toggle("is-active", v.id === "view-" + name));
   if (name === "benchmarks" && !benchLoaded) loadBenchmarks();
+  if (name === "guide") loadCorpusGuide();
   if (name === "compare") runCompare();
 }
 
@@ -614,8 +782,10 @@ document.querySelectorAll("#modeList .ag-mode-btn").forEach(btn => {
 });
 
 document.getElementById("roleSelect").addEventListener("change", () => {
+  guideLoadedRole = null;
   if (activeTab === "explorer") runQuery();
   else if (activeTab === "compare") runCompare();
+  else if (activeTab === "guide") loadCorpusGuide();
 });
 
 document.getElementById("qInput").addEventListener("keydown", e => {
@@ -1096,7 +1266,22 @@ async function runQuery() {
     }
 
     document.getElementById("answerBody").className = "ag-answer";
-    document.getElementById("answerBody").innerHTML = formatAnswer(d.answer);
+    let ansHtml = formatAnswer(d.answer);
+    if (d.refused) {
+      const picks = [
+        "Which parent company owns the component affected by CVE-2026-1187?",
+        "How many security custodians are required to unseal a production HSM partition?",
+        "Compare Pulse API and Pulse Billing.",
+      ];
+      ansHtml += `<div class="ag-refuse-help">
+        <div class="ag-refuse-title">This corpus covers Meridian Cloud (30 technical docs). Try asking:</div>
+        <div class="ag-suggest-list">
+          ${picks.map(q => `<button class="ag-suggest-btn" onclick="askQuestion(${JSON.stringify(q).replace(/"/g, '&quot;')})">${esc(q)}</button>`).join("")}
+          <button class="ag-icon-btn" style="align-self:flex-start;margin-top:3px;" onclick="switchTab('guide')">Browse all 30 docs &amp; entities &rarr;</button>
+        </div>
+      </div>`;
+    }
+    document.getElementById("answerBody").innerHTML = ansHtml;
     const meta = document.getElementById("answerMeta");
     meta.style.display = "flex";
     meta.innerHTML = `<span><strong>${(d.citations || []).length}</strong> citations</span> · <span><strong>${t.graph_path_count ?? 0}</strong> graph paths</span> · <span><strong>${Number(t.total_latency_ms || 0).toFixed(2)} ms</strong></span>`;

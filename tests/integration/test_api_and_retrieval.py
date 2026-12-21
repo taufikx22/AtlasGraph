@@ -145,6 +145,17 @@ def test_ui_design_assets_and_graph_contract(client: TestClient) -> None:
     assert bench.status_code == 200
     assert "modes" in bench.json()
 
+    # /meta/corpus respects ACL pre-filtering (doc_029 hidden from engineer, visible to security_admin)
+    corpus_eng = client.get("/meta/corpus", headers={"X-Roles": "engineer"})
+    assert corpus_eng.status_code == 200
+    eng_ids = {d["id"] for d in corpus_eng.json()["documents"]}
+    assert "doc_029" not in eng_ids
+    assert "Product" in corpus_eng.json()["entities_by_type"]
+
+    corpus_adm = client.get("/meta/corpus", headers={"X-Roles": "security_admin"})
+    assert corpus_adm.status_code == 200
+    assert "doc_029" in {d["id"] for d in corpus_adm.json()["documents"]}
+
     # Verify /graph/neighborhood contract preserved
     nb = client.get("/graph/neighborhood/product:atlaspay?max_hops=2")
     assert nb.status_code == 200
