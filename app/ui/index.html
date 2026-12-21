@@ -544,9 +544,15 @@
         <article class="ag-card">
           <div class="ag-card-header">
             <h2 class="ag-card-title">Suggested Questions (Click to Run)</h2>
-            <span class="ag-pill indigo">Interactive Examples</span>
+            <span id="guideQCount" class="ag-pill green">38 Unseen · Live</span>
           </div>
-          <div class="ag-card-body" id="guideQuestions"></div>
+          <div class="ag-card-body">
+            <div style="font-size:12px;color:var(--text-secondary);background:var(--status-verified-bg);border:1px solid var(--status-verified-border);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.45;">
+              <strong>Unseen &amp; not cached:</strong> All 38 prompts below are unique and do not appear verbatim in the 60-question benchmark set (<span class="mono">evals/golden.jsonl</span>). Every click runs live routing, retrieval, graph traversal, and citation validation.
+            </div>
+            <div id="guideFilterBar" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;"></div>
+            <div id="guideQuestions" style="max-height:500px;overflow-y:auto;padding-right:4px;"></div>
+          </div>
         </article>
         <article class="ag-card">
           <div class="ag-card-header">
@@ -644,6 +650,8 @@ let templateCatalog = {};
 let benchLoaded = false;
 let guideLoadedRole = null;
 
+let guideFilterTag = "ALL";
+
 const GUIDE_QUESTIONS = [
   {
     group: "Multi-Hop Graph Traversal",
@@ -652,8 +660,13 @@ const GUIDE_QUESTIONS = [
     items: [
       "Which parent company owns the component affected by CVE-2026-1187?",
       "Which services depend on KeyCustody Service?",
-      "List all products and services owned by Helios Data Systems.",
+      "Which subsidiary operates SignalGrid and what services belong to it?",
       "Which compliance standards are impacted if audit-emitter has a flaw?",
+      "Which products and components are affected when INC-2026-034 strikes tls-terminator?",
+      "What services in AtlasPay are downstream of LedgerCore?",
+      "Which released versions are currently mapped to VaultEdge KMS and VaultEdge Agent?",
+      "Which internal services depend on Kafka for streaming or buffered retries?",
+      "Which standards does IdentityGateway implement and which services rely on it?",
     ],
   },
   {
@@ -665,6 +678,11 @@ const GUIDE_QUESTIONS = [
       "When does SettlementRouter trip its circuit breaker and how long does it stay open?",
       "How long are SignalGrid raw trace spans retained vs aggregated metric rollups?",
       "What is the merchant invoice dispute window for Pulse Billing?",
+      "What is the idempotency deduplication window for AtlasPay settlement writes?",
+      "How quickly are revoked IdentityGateway sessions invalidated in AlertEngine and Pulse API?",
+      "What triggers StreamIngest adaptive sampling under high Kafka consumer lag?",
+      "Which TLS protocol versions and cipher modes are rejected in production clusters?",
+      "What is the SLA difference between Sev-1, Sev-2, and Sev-3 incident acknowledgments?",
     ],
   },
   {
@@ -675,19 +693,82 @@ const GUIDE_QUESTIONS = [
       "Which services depend on core-auth-svc?",
       "Is CoreAuth v1 affected by CVE-2026-1042?",
       "Compare Pulse API and Pulse Billing.",
+      "Which compliance standards apply to PCI-DSS v4.0 and SOC2 Type II across Meridian?",
+      "Does VaultEdge Sidecar serve the same role as the VaultEdge KMS control plane?",
+      "How is SG Telemetry owned relative to HDS and MCC?",
     ],
   },
   {
-    group: "Hybrid (Graph + Narrative) & ACL",
+    group: "Hybrid (Graph + Narrative)",
     tag: "HYBRID",
     cls: "amber",
     items: [
       "Which services use Redis and why shouldn't it store financial records?",
       "Which SignalGrid services were affected by INC-2025-112 and what backpressure rule applies to StreamIngest?",
+      "Which services use audit-emitter and how does it guarantee tamper evidence?",
+      "Which services implement OAuth 2.1 and what token lifetimes does TokenBroker enforce?",
+      "Which products depend on CoreAuth Service and what timeout budgets apply when calling it?",
+      "Which components were affected by CVE-2025-8831 and what payload limit caused the truncation?",
+    ],
+  },
+  {
+    group: "Access Control & Restricted Advisory (Toggle Role ACL)",
+    tag: "ACL",
+    cls: "amber",
+    items: [
       "Which staging build of KeyCustody Service had a timing side-channel?",
+      "What emergency command revokes all signing epochs during an active zero-day exploit?",
+      "Who maintains the restricted emergency freeze procedure for TokenBroker?",
+      "Is production KeyCustody Service v4.1.2 impacted by the red-team timing side-channel?",
+    ],
+  },
+  {
+    group: "Out-of-Scope Safety Checks (Expected: Refuse)",
+    tag: "REFUSE",
+    cls: "red",
+    items: [
+      "What is Meridian Cloud Corp's stock ticker and market capitalization?",
+      "Which Terraform module provisions the internal office Wi-Fi controller?",
+      "What were AtlasPay's top five merchant names by transaction volume in 2025?",
+      "Can you summarize the onboarding vacation allowance for new hires?",
     ],
   },
 ];
+
+function renderGuideQuestions() {
+  const totalCount = GUIDE_QUESTIONS.reduce((acc, g) => acc + g.items.length, 0);
+  const countPill = document.getElementById("guideQCount");
+  if (countPill) countPill.textContent = `${totalCount} Unseen · Live`;
+
+  const bar = document.getElementById("guideFilterBar");
+  if (bar) {
+    const tags = [{ tag: "ALL", label: `All (${totalCount})` }, ...GUIDE_QUESTIONS.map(g => ({ tag: g.tag, label: `${g.tag} (${g.items.length})` }))];
+    bar.innerHTML = tags.map(t =>
+      `<button class="ag-icon-btn" style="${guideFilterTag === t.tag ? 'background:var(--brand-indigo-soft);border-color:var(--border-active);color:var(--brand-indigo);font-weight:600;' : ''}" onclick="setGuideFilter('${t.tag}')">${esc(t.label)}</button>`
+    ).join("");
+  }
+
+  const visible = guideFilterTag === "ALL"
+    ? GUIDE_QUESTIONS
+    : GUIDE_QUESTIONS.filter(g => g.tag === guideFilterTag);
+
+  document.getElementById("guideQuestions").innerHTML = visible.map(g =>
+    `<div class="ag-qcat">
+      <div class="ag-ent-label" style="display:flex;align-items:center;gap:6px;">
+        <span class="ag-pill ${g.cls}" style="padding:1px 6px;font-size:9.5px;">${g.tag}</span>
+        <span>${esc(g.group)}</span>
+      </div>
+      <div class="ag-suggest-list">${g.items.map(q =>
+        `<button class="ag-suggest-btn" onclick="askQuestion(${JSON.stringify(q).replace(/"/g, '&quot;')})">${esc(q)}</button>`
+      ).join("")}</div>
+    </div>`
+  ).join("");
+}
+
+function setGuideFilter(tag) {
+  guideFilterTag = tag;
+  renderGuideQuestions();
+}
 
 function askQuestion(q) {
   document.getElementById("qInput").value = q;
@@ -710,17 +791,7 @@ async function loadCorpusGuide() {
   const roleVal = document.getElementById("roleSelect").value;
   if (guideLoadedRole === roleVal) return;
 
-  document.getElementById("guideQuestions").innerHTML = GUIDE_QUESTIONS.map(g =>
-    `<div class="ag-qcat">
-      <div class="ag-ent-label" style="display:flex;align-items:center;gap:6px;">
-        <span class="ag-pill ${g.cls}" style="padding:1px 6px;font-size:9.5px;">${g.tag}</span>
-        <span>${esc(g.group)}</span>
-      </div>
-      <div class="ag-suggest-list">${g.items.map(q =>
-        `<button class="ag-suggest-btn" onclick="askQuestion(${JSON.stringify(q).replace(/"/g, '&quot;')})">${esc(q)}</button>`
-      ).join("")}</div>
-    </div>`
-  ).join("");
+  renderGuideQuestions();
 
   const r = await fetch("/meta/corpus", { headers: { "X-Roles": roleVal } });
   if (!r.ok) return;

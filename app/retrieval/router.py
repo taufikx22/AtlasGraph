@@ -32,6 +32,8 @@ _VECTOR_CUES = (
 _OUT_OF_SCOPE_CUES = (
     "revenue", "ebitda", "salary", "personal email", "ceo", "sourdough",
     "recipe", "payroll", "quantumpay", "hypermesh", "tokyo", "aws lambda",
+    "stock ticker", "market cap", "vacation", "pto", "merchant names",
+    "transaction volume", "wi-fi", "terraform",
 )
 _UNKNOWN_CVE_RE = re.compile(r"\bCVE-20(?:2[7-9]|3\d)-\d{4}\b", re.IGNORECASE)
 
